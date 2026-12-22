@@ -1,0 +1,39 @@
+name: Deploy Pages
+on:
+  push:
+    branches: [staging, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref_name == 'staging' || github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    concurrency:
+      group: pages-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sh pages/build.sh
+      - name: Apply schema and deploy
+        working-directory: pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 73815924c956013d275da7c3ad120d36
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Configure CLOUDFLARE_API_TOKEN in this GitHub environment}"
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            database=off-tangent-members
+          else
+            database=off-tangent-staging
+          fi
+          npx --yes wrangler@4.176.2 d1 execute "$database" --remote --file ../database/setup.sql
+          npx --yes wrangler@4.176.2 pages deploy ../dist --project-name offtangent --branch "$GITHUB_REF_NAME" --force

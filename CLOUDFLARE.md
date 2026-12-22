@@ -36,3 +36,11 @@ Store future server-side API keys in Cloudflare Pages → offtangent → Setting
 For GitHub Actions deployments, put the scoped Cloudflare deployment token in GitHub Actions secrets as CLOUDFLARE_API_TOKEN. Keep secrets out of VITE_ variables, browser code, public assets, database exports and repository history.
 
 [Cloudflare Pages bindings and secrets](https://developers.cloudflare.com/pages/functions/bindings/)
+
+## Team staging
+
+Push a candidate commit to the staging branch to deploy it at https://staging.offtangent.pages.dev. The preview DB binding points to off-tangent-staging. All Pages preview branches share that preview database. Google sign-in requires the exact stable staging URL in the Google Web client's authorized JavaScript origins. The preview currently uses the existing public client ID. A separate development client can be selected in env.preview.vars.
+
+Browser testers need only the staging URL and their Google account. If the Google OAuth audience is in testing mode, list each tester under Audience → Test users. Developers running locally can copy pages/.dev.vars.example into pages/.dev.vars and specify a client authorized for their local origin.
+
+For automated deployment, create GitHub environments named staging and production under Settings → Environments. Store CLOUDFLARE_API_TOKEN as an environment secret in each environment. Use a token scoped to this Cloudflare account with Cloudflare Pages Edit and D1 Edit. Configure a production reviewer if desired. Pushes to staging and main trigger their respective deployments. A workflow can also be run manually after configuring its token. Keep any future runtime secrets in the corresponding Cloudflare Pages Preview or Production environment.

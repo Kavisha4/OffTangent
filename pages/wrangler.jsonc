@@ -11,5 +11,19 @@
   ],
   "vars": {
     "GOOGLE_CLIENT_ID": "6642112803-8kfuohte3lkpe2im3o9n67b8k5i44918.apps.googleusercontent.com"
+  },
+  "env": {
+    "preview": {
+      "vars": {
+        "GOOGLE_CLIENT_ID": "6642112803-8kfuohte3lkpe2im3o9n67b8k5i44918.apps.googleusercontent.com"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "off-tangent-staging",
+          "database_id": "9849d3d3-2d59-405d-a6c9-604dca250014"
+        }
+      ]
+    }
   }
 }
