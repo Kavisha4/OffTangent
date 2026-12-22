@@ -2,3 +2,34 @@ node_modules
 dist
 dist-single
 public/agent-snapshot.json
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+client_secret*.json
+service-account*.json
+credentials.json
+
+# Local runtime state and database exports
+.wrangler/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+database/backups/
+*.log
+
+# Machine-specific files
+.DS_Store
+.vscode/
+.idea/
+__pycache__/

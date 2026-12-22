@@ -1,0 +1,7 @@
+{
+  "name": "offtangent",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {"directory":"./dist","binding":"ASSETS","run_worker_first":true},
+  "d1_databases":[{"binding":"DB","database_name":"off-tangent-members","database_id":"fcf5bc0a-c463-4000-a820-a03286684887"}]
+}

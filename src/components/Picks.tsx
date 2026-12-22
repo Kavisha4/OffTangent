@@ -19,35 +19,57 @@ function where(c: Cfp) {
   return c.format === "Online" ? "Online" : [c.city, c.country].filter(Boolean).join(", ");
 }
 
-export function digest(picks: Cfp[], soon: Cfp[]): string {
-  const day = new Date().toLocaleDateString([], { day: "numeric", month: "short" });
-  const left = (d: number | null) => (d === 0 ? "closes today" : d === 1 ? "1 day left" : `${d} days left`);
-  const line = (c: Cfp) => `${c.name} (${where(c)}). Closes ${short(c.cfpClose)}, ${left(daysUntil(c.cfpClose))}.`;
-  const out = [`Off Tangent CFP picks, week of ${day}`, ""];
-  if (picks.length) {
-    out.push("Picked for you:");
-    picks.forEach((c, i) => out.push(`${i + 1}. ${line(c)}${c.pick?.note ? ` ${c.pick.note.replace(/\.?$/, ".")}` : ""}`, `   ${c.cfpUrl}`));
-    out.push("");
+const emptyDigest = "No calls are featured in this week’s digest.";
+const digestFooter = "Stuck on the abstract? Post your draft in the group and we'll review it before the deadline.";
+
+function WeeklyDigest({ picks, soon }: { picks: Cfp[]; soon: Cfp[] }) {
+  const monday = new Date();
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const edition = "Week of " + monday.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  const sections = [
+    { title: "Featured calls", calls: picks, showNotes: true },
+    { title: "Good first stages closing soon", calls: soon, showNotes: false },
+  ].filter(section => section.calls.length);
+  function details(c: Cfp) {
+    return [where(c), c.cfpClose ? "Closes " + short(c.cfpClose) : "Deadline unconfirmed"].filter(Boolean).join(" · ");
   }
-  if (soon.length) {
-    out.push("Good first stages closing soon:");
-    soon.forEach((c) => out.push(`- ${line(c)}`, `  ${c.cfpUrl}`));
-    out.push("");
-  }
-  out.push("Stuck on the abstract? Post your draft in the group and we'll review it before the deadline.");
-  return out.join("\n");
+  const text = [
+    "Off Tangent · Weekly digest", edition, "",
+    ...sections.flatMap(({title, calls, showNotes}) => [
+      title, "",
+      ...calls.flatMap((c, i) => [
+        (i + 1) + ". " + c.name, details(c),
+        ...(showNotes && c.pick?.note ? [c.pick.note] : []), c.cfpUrl, "",
+      ]),
+    ]),
+    sections.length ? digestFooter : emptyDigest,
+  ].join("\n");
+
+  return <Panel title="Weekly digest" right={<CopyBtn text={text} />}>
+    <article className="weekly-edition">
+      <header><span>Off Tangent</span><p>{edition}</p></header>
+      {sections.map(({title,calls,showNotes}) => <section key={title}>
+        <h4>{title}</h4>
+        <ol>{calls.map(c => <li key={c.id}>
+          <a href={c.cfpUrl} target="_blank" rel="noreferrer">{c.name}</a>
+          <p>{details(c)}</p>
+          {showNotes && c.pick?.note && <p className="edition-note">{c.pick.note}</p>}
+        </li>)}</ol>
+      </section>)}
+      <footer>{sections.length ? digestFooter : emptyDigest}</footer>
+    </article>
+  </Panel>;
 }
 
 export function PicksPage({ picks, soon, have, onShortlist, updated }: {
   picks: Cfp[]; soon: Cfp[]; have: Set<string>; onShortlist: (c: Cfp) => void; updated: string;
 }) {
-  const text = digest(picks, soon);
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
-        <Panel title={`Kavisha's picks · ${picks.length}`}>
+        <Panel title="This week’s picks">
           {picks.length ? <Rows cfps={picks} have={have} onShortlist={onShortlist} showNote /> : (
-            <p className="text-[13px] text-slate">No picks yet. On My Desk, open Apply and use "Share with Off Tangent" on any CFP.</p>
+            <p className="text-[13px] text-slate">No featured CFPs this week. Browse Open CFPs to find a call to save.</p>
           )}
         </Panel>
         <Panel title="Good first stages, closing in the next 4 weeks">
@@ -56,10 +78,7 @@ export function PicksPage({ picks, soon, have, onShortlist, updated }: {
         </Panel>
       </div>
       <div className="flex flex-col gap-4">
-        <Panel title="Weekly digest" right={<CopyBtn text={text} />}>
-          <p className="mb-2 text-[12px] text-slate">Ready to paste into the Off Tangent group or a LinkedIn post. It updates with the list.</p>
-          <pre className="num max-h-[460px] overflow-auto scroll-thin whitespace-pre-wrap rounded-sm border border-line bg-sunken p-3 text-[11.5px] leading-[1.6]">{text}</pre>
-        </Panel>
+        <WeeklyDigest picks={picks} soon={soon} />
         <Panel title="How to apply, for a first talk">
           <ol className="flex list-decimal flex-col gap-1.5 pl-4 text-[13px]">
             <li>Pick one problem you solved at work or in a project. That is your talk.</li>

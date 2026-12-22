@@ -5,7 +5,7 @@ import { INTERESTS, rank, profileWords } from "../lib/match";
 import { EXAMPLES, parseQuery } from "../lib/search";
 import type { Cfp, MemberProfile } from "../types";
 import { Panel } from "./Overview";
-import { Btn, Countdown, CoverPill, catLabel, cx } from "./ui";
+import { Btn, Countdown, catLabel, cx } from "./ui";
 
 /** Every open CFP from the agent's sources, newest deadline first. */
 export function ExploreList({ cfps, have, onAdd, addLabel, onOpenLink }: {
@@ -20,22 +20,22 @@ export function ExploreList({ cfps, have, onAdd, addLabel, onOpenLink }: {
         {rows.slice(0, limit).map((c) => {
           const added = have.has(c.key || c.id);
           return (
-            <li key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-line/70 px-4 py-2.5 last:border-0 hover:bg-sunken sm:grid-cols-[minmax(0,1fr)_150px_120px_110px_auto]">
+            <li key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-line/70 px-4 py-2.5 last:border-0 hover:bg-sunken lg:grid-cols-[minmax(0,1fr)_115px_95px_auto]">
               <div className="min-w-0">
                 <a href={c.cfpUrl} target="_blank" rel="noreferrer" className="block truncate text-[13.5px] font-medium hover:underline underline-offset-2">{c.name}</a>
                 <p className="truncate text-[12px] text-slate">
                   {c.city}{c.country && c.city !== c.country ? `, ${c.country}` : ""} · <span className="num">{catLabel(c.category).toLowerCase()}</span>
                   {onOpenLink && c.agentScore !== undefined && <span className="num"> · fit {Math.round(c.agentScore)}</span>}
                 </p>
+                <p className="mt-1 text-[12px] text-slate">Travel: {c.travel} · Accommodation: {c.stay} · {c.format}</p>
+                <p className="text-[12px] text-slate lg:hidden">Closes {short(c.cfpClose)} · Event {range(c.eventStart,c.eventEnd)}</p>
               </div>
-              <div className="hidden items-center gap-2 sm:flex">
+              <div className="hidden flex-wrap items-center gap-1 lg:flex">
                 <span className="num text-[12px]">{short(c.cfpClose)}</span>
                 <Countdown date={c.cfpClose} compact />
               </div>
-              <span className="num hidden text-[12px] text-slate sm:block">{range(c.eventStart, c.eventEnd)}</span>
-              <span className="hidden gap-1 sm:flex">
-                <CoverPill label="Travel" value={c.travel} options={[c.travel]} />
-              </span>
+              <span className="num hidden text-[12px] text-slate lg:block">{range(c.eventStart, c.eventEnd)}</span>
+
               <Btn size="sm" tone={added ? "ghost" : "default"} disabled={added} onClick={() => onAdd(c)}>{added ? "Added" : addLabel}</Btn>
             </li>
           );
@@ -167,6 +167,7 @@ export function AskBar({ query, onQuery, count, total }: { query: string; onQuer
     <div className="mb-3 rounded-md border border-line bg-white p-3">
       <div className="flex gap-2">
         <input
+          aria-label="Search open CFPs"
           value={query}
           onChange={(e) => onQuery(e.target.value)}
           placeholder="Ask: ML talks in India closing this month"

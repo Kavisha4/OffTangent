@@ -1,0 +1,15 @@
+{
+  "name": "offtangent",
+  "pages_build_output_dir": "../dist",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "off-tangent-members",
+      "database_id": "fcf5bc0a-c463-4000-a820-a03286684887"
+    }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "6642112803-8kfuohte3lkpe2im3o9n67b8k5i44918.apps.googleusercontent.com"
+  }
+}
