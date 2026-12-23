@@ -113,7 +113,7 @@ export function BackupDialog({ data, onClose, onRestore }: { data: Workspace; on
   return (
     <Modal title="Backup and restore My Desk" onClose={onClose} footer={<><Btn onClick={onClose}>Close</Btn><Btn tone="primary" onClick={restore} disabled={!text.trim()}>Restore from pasted backup</Btn></>}>
       <p className="text-[13px] text-slate">
-        Your desk lives in this browser only. Copy a backup now and then, or to move it to another computer.
+        Your desk saves to your account. Copy a backup to keep a separate snapshot or restore one below.
         Restoring replaces the current desk (Undo brings it back).
       </p>
       <div className="mt-3 flex items-center gap-2">

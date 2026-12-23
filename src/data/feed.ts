@@ -5,7 +5,7 @@
 import type { Cfp } from "../types";
 import { cfpKey, opportunityToCfp, type AgentOpportunity, type AgentSnapshot } from "./agent";
 
-export const FEED_URL = "./data/open-cfps.json";
+export const FEED_URL = "/member/feed";
 
 export interface FeedOpportunity extends AgentOpportunity {
   fit?: string[];
@@ -19,26 +19,11 @@ export interface Feed extends AgentSnapshot {
   opportunities: FeedOpportunity[];
 }
 
-const CACHE = "offtangent.feed.v1";
-
-export function cachedFeed(): Feed | null {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE) || "null");
-  } catch {
-    return null;
-  }
-}
-
 export async function loadFeed(): Promise<Feed> {
   const res = await fetch(`${FEED_URL}?t=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const feed = (await res.json()) as Feed;
   if (!Array.isArray(feed.opportunities)) throw new Error("Not a CFP feed");
-  try {
-    localStorage.setItem(CACHE, JSON.stringify(feed));
-  } catch {
-    /* quota: fine, we just refetch */
-  }
   return feed;
 }
 

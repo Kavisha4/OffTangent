@@ -12,14 +12,32 @@ export default {
       ? Response.redirect(new URL('/login',url),302)
       : new Response('Sign in required',{status:401});
     if (url.pathname === '/member') return env.ASSETS.fetch(new Request(new URL('/', url)));
-    if (url.pathname === '/member/api' && request.method === 'GET') {
+    if (url.pathname === '/member/feed' && request.method === 'GET') {
+      return Response.json(feed, {headers:{'Cache-Control':'private, no-store'}});
+    }
+    if (url.pathname === '/member/desk-state' && request.method === 'GET') {
+      const row = await env.DB.prepare('SELECT data,revision FROM speaker_desks WHERE owner=?').bind(owner).first();
+      return Response.json({state:row ? JSON.parse(row.data) : null, revision:row?.revision ?? 0}, {headers:{'Cache-Control':'no-store'}});
+    }
+    if (url.pathname === '/member/api'  && request.method === 'GET') {
       const profile = await env.DB.prepare('SELECT data FROM profiles WHERE owner=?').bind(owner).first();
       const saved = await env.DB.prepare('SELECT url,title,deadline,status,notes FROM saved WHERE owner=? ORDER BY rowid DESC').bind(owner).all();
-      return Response.json({profile: profile ? JSON.parse(profile.data) : null, saved: saved.results, catalog: feed.opportunities}, {headers:{'Cache-Control':'private, no-store'}});
+      const {results:picks}=await env.DB.prepare('SELECT url,note,at FROM community_picks ORDER BY at DESC LIMIT 250').all();
+      return Response.json({picks,profile: profile ? JSON.parse(profile.data) : null, saved: saved.results, catalog: feed.opportunities}, {headers:{'Cache-Control':'private, no-store'}});
     }
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin) return new Response('Forbidden',{status:403});
     const data = await request.json();
-    if (url.pathname === '/member/profile' && data.name?.trim() && Array.isArray(data.interests)) {
+    if (url.pathname === '/member/desk-state') {
+      const {state,revision}=data;
+      if (!Number.isSafeInteger(revision) || revision<0 || !Array.isArray(state?.desk?.cfps) || !Array.isArray(state?.community?.cfps)) return new Response('Invalid desk',{status:400});
+      const json=JSON.stringify(state);
+      const change=revision===0
+        ? await env.DB.prepare('INSERT OR IGNORE INTO speaker_desks(owner,revision,data) VALUES(?,1,?)').bind(owner,json).run()
+        : await env.DB.prepare('UPDATE speaker_desks SET data=?, revision=revision+1 WHERE owner=? AND revision=?').bind(json,owner,revision).run();
+      if(!change.meta.changes)return new Response('Your desk changed in another tab. Reload to use the latest version.',{status:409});
+      return Response.json({revision:revision+1});
+    }
+    if (url.pathname === '/member/profile'  && data.name?.trim() && Array.isArray(data.interests)) {
       await env.DB.prepare('INSERT INTO profiles(owner,data) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').bind(owner,JSON.stringify(data)).run();
     } else if (['/member/save','/member/edit'].includes(url.pathname) && /^https?:\/\//i.test(data.url) && data.title?.trim() && ['Interested','Drafting','Submitted','Accepted','Rejected'].includes(data.status)) {
       const statement = url.pathname.endsWith('/edit') ? 'UPDATE saved SET title=?,status=?,deadline=?,notes=? WHERE owner=? AND url=?' : 'INSERT OR IGNORE INTO saved(title,status,deadline,notes,owner,url) VALUES(?,?,?,?,?,?)';

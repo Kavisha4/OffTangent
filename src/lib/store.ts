@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Cfp, Mode, Theme, View, Workspace } from "../types";
 
-const KEY = "offtangent.cfp-desk.v1";
+
 const DESK_VIEWS: View[] = ["overview", "apply", "table", "calendar", "tasks", "explore", "agent"];
 const COMMUNITY_VIEWS: View[] = ["picks", "foryou", "explore", "board", "agent"];
 export const viewsFor = (m: Mode) => (m === "desk" ? DESK_VIEWS : COMMUNITY_VIEWS);
@@ -18,63 +18,32 @@ export interface AppState {
   community: Workspace;
 }
 
-type Hot = { snapshot?: (f: () => unknown) => void; data?: unknown };
-const hot = (): Hot | undefined => (globalThis as unknown as { claude?: { hot?: Hot } }).claude?.hot;
-
-function fresh(): AppState {
+export function fresh(): AppState {
   return {
     mode: location.hash === "#community" ? "community" : "desk",
     v: 2,
     view: location.hash === "#community" ? "picks" : "overview",
     views: { desk: "overview", community: "picks" },
-    theme: "dark",
+    theme: "light",
     desk: { cfps: [], feed: [] },
     community: { cfps: [], feed: [] },
   };
-}
-
-function load(): AppState {
-  const base = fresh();
-  try {
-    const fromHot = hot()?.data as Partial<AppState> | undefined;
-    const raw = fromHot?.desk ? fromHot : JSON.parse(localStorage.getItem(KEY) || "null");
-    if (raw && raw.desk && raw.community) {
-      const mode = location.hash === "#community" ? "community" : location.hash === "#desk" ? "desk" : raw.mode;
-      const merged: AppState = { ...base, ...raw, mode, v: 2 };
-      if (raw.v !== 2) merged.community = base.community; // drop the old fictional demo board
-      const views = { ...base.views, ...(raw.views || {}) };
-      if (!viewsFor("desk").includes(views.desk)) views.desk = "overview";
-      if (!viewsFor("community").includes(views.community)) views.community = "picks";
-      return { ...merged, views, view: views[mode as Mode] };
-    }
-  } catch {
-    /* storage blocked or corrupt: start fresh */
-  }
-  return base;
 }
 
 export function resetCommunity(): Workspace {
   return { cfps: [], feed: [] };
 }
 
-export function useAppState() {
-  const [state, setState] = useState<AppState>(load);
+export function useAppState(initial: AppState, persist: (state:AppState)=>void) {
+  const [state, setState] = useState<AppState>(initial);
   const past = useRef<AppState[]>([]);
   const [canUndo, setCanUndo] = useState(false);
   const stateRef = useRef(state);
   stateRef.current = state;
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch {
-      /* private mode: the session still works, it just won't persist */
-    }
-  }, [state]);
-
-  useEffect(() => {
-    hot()?.snapshot?.(() => stateRef.current);
-  }, []);
+    if (state !== initial) persist(state);
+  }, [state, initial, persist]);
 
   useEffect(() => {
     const onHash = () => {

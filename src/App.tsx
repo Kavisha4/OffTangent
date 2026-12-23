@@ -13,18 +13,18 @@ import { DeadlineChart, NextDeadlines, OpenTasks, Panel, StageDonut, StatRow } f
 import { AddCfpDialog, BackupDialog } from "./components/Dialogs";
 import { Btn, Chip, catLabel } from "./components/ui";
 import { cfpKey, isSnapshot, snapshotToFeed } from "./data/agent";
-import { FEED_URL, cachedFeed, feedToCfp, loadFeed, refreshFromFeed, type Feed } from "./data/feed";
+import { FEED_URL, feedToCfp, loadFeed, refreshFromFeed, type Feed } from "./data/feed";
 import { defaultTasks, seedCfps, uid } from "./data/sample";
 import { isOpen, matches } from "./lib/filter";
 import { EMPTY_PROFILE } from "./lib/match";
-import { resetCommunity, useAppState } from "./lib/store";
+import { resetCommunity, useAppState, type AppState } from "./lib/store";
 import type { Cfp, FeedItem, Filters, Stage } from "./types";
 import { NO_FILTERS } from "./types";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export default function App() {
-  const { state, setUi, update, undo, canUndo, patchCfp } = useAppState();
+export default function App({initial,persist}:{initial:AppState;persist:(state:AppState)=>void}) {
+  const { state, setUi, update, undo, canUndo, patchCfp } = useAppState(initial,persist);
   const { mode, view } = state;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -82,11 +82,9 @@ export default function App() {
   const dismiss = (f: FeedItem) => update((w) => ({ ...w, feed: w.feed.map((x) => (x.id === f.id ? { ...x, handled: "dismissed" } : x)) }));
 
   // All open CFPs from the agent's data file (refreshed daily by the discovery job).
-  const [catalog, setCatalog] = useState<Cfp[]>(() => (cachedFeed()?.opportunities || []).map(feedToCfp));
-  const [feedMeta, setFeedMeta] = useState<{ at: string; source: string; min: number } | null>(() => {
-    const f = cachedFeed();
-    return f ? { at: f.generated_at, source: f.source, min: f.min_score } : null;
-  });
+  const [catalog, setCatalog] = useState<Cfp[]>(() => []);
+  const [feedMeta, setFeedMeta] = useState<{ at: string; source: string; min: number } | null>(null);
+
 
   /** Put the agent's picks on My Desk: new ones are added, known ones get fresh dates; your edits stay. */
   const syncDesk = useCallback((feed: Feed, log: boolean) => {
@@ -245,7 +243,7 @@ export default function App() {
     agent: ["Agent feed", sourceNote],
     board: ["My board", "CFPs you shortlisted. Pick a topic, write the abstract, submit. Drag cards as you go."],
     apply: ["Apply", "Pick one of your talks, paste the proposal, tick the checks, submit on the CFP site."],
-    picks: ["This week's picks", "CFPs Kavisha recommends, good first stages closing soon, and a digest to share."],
+    picks: ["This week's picks", "Featured community CFPs, good first stages closing soon, and a digest to share."],
     explore: [mode === "desk" ? "All open CFPs" : "Open CFPs", `Every CFP still open across the agent's sources, soonest deadline first. ${updated}`],
     foryou: ["Find your CFP", `Tell us what you talk about and we'll rank the open CFPs for you. ${updated}`],
   };

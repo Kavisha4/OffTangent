@@ -54,7 +54,7 @@ export default function Landing() {
       </section>
       <section id="calls" className="ot-calls">
         <p className="kicker"><i/> THE CFP BOARD</p><h2>Featured calls<span>.</span></h2>
-        <div className="ot-grid" ref={board}>{preview.map((call,index)=><article key={call.event}>
+        <div className="ot-grid" ref={board}>{preview.filter(call=>call.deadline>=new Date().toISOString().slice(0,10)).slice(0,3).map((call,index)=><article key={call.event}>
           <div className={'print print-'+index} aria-hidden="true"><div/><i/></div>
           <div className="ot-details"><p>{call.location.replace('Singapore, Singapore','Singapore')}</p>
           <h3>{call.event}</h3>

@@ -4,7 +4,7 @@ import type { Category, Mode, View } from "../types";
 import { CATEGORIES } from "../types";
 import { Btn, cx } from "./ui";
 
-import logo from "../assets/off-tangent-logo.png";
+
 
 export type NavItem = { id: View; label: string; count?: number; hot?: boolean };
 
@@ -24,12 +24,7 @@ export function Sidebar({ mode, onMode, items, view, onView, category, onCategor
         )}
       >
         <div className="px-3 pt-3">
-          <div className="rounded-sm bg-[#f5f4ef] px-3 pt-3 pb-2">
-            <img src={logo} alt="Off Tangent" className="mx-auto block h-auto w-full max-w-[180px]" />
-            <p className="mt-1.5 text-center text-[10.5px] font-semibold tracking-[0.06em] text-[#0e1b2d]">
-              FOR THOSE WHO <span className="text-[#e05e37]">DEVIATE FROM</span> THE DEFAULT.
-            </p>
-          </div>
+          <a className="desk-wordmark" href="/member" aria-label="Off Tangent member home"><i>↗</i> Off Tangent</a>
         </div>
 
         <div className="px-3 pt-3">
