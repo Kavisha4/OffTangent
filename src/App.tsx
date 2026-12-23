@@ -86,34 +86,19 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
   const [feedMeta, setFeedMeta] = useState<{ at: string; source: string; min: number } | null>(null);
 
 
-  /** Put the agent's picks on My Desk: new ones are added, known ones get fresh dates; your edits stay. */
-  const syncDesk = useCallback((feed: Feed, log: boolean) => {
-    const picks = feed.opportunities.filter((o) => (o.score ?? 0) >= feed.min_score).map(feedToCfp);
-    update((w) => {
-      const byKey = new Map(w.cfps.map((c) => [c.key || cfpKey(c.cfpUrl), c]));
-      const added: Cfp[] = [];
-      const cfps = w.cfps.map((c) => {
-        const fresh = picks.find((p) => p.key === (c.key || cfpKey(c.cfpUrl)));
-        return fresh ? refreshFromFeed({ ...c, key: fresh.key }, fresh) : c;
-      });
-      for (const p of picks) if (!byKey.has(p.key!) && !(w.dismissed || []).includes(p.key!)) added.push(p);
-      const lines: FeedItem[] = log ? added.map((c, i) => ({
-        id: uid("f"), ts: Date.now() + i, source: c.source, url: c.cfpUrl, title: c.name, status: "PARSED",
-        confidence: (c.agentScore ?? 0) / 100, detail: `Fit ${Math.round(c.agentScore ?? 0)}. ${(c.agentNote || "").split("\n").pop()?.replace(/^Why it fits: /, "")}`,
-        handled: "added",
-      })) : [];
-      return { ...w, cfps: [...added, ...cfps], feed: [...lines, ...w.feed].slice(0, 200), lastSync: Date.now() };
-    }, false, "desk");
-  }, [update]);
-
-  const applyFeed = useCallback((feed: Feed, log: boolean) => {
-    setCatalog(feed.opportunities.map(feedToCfp));
+  const applyFeed = useCallback((feed: Feed) => {
+    const catalog = feed.opportunities.map(feedToCfp);
+    setCatalog(catalog);
     setFeedMeta({ at: feed.generated_at, source: feed.source, min: feed.min_score });
-    syncDesk(feed, log);
-  }, [syncDesk]);
+    const byKey = new Map(catalog.map(c=>[c.key,c]));
+    update(w=>({...w,cfps:w.cfps.map(c=>{
+      const fresh=byKey.get(c.key || cfpKey(c.cfpUrl));
+      return fresh ? refreshFromFeed(c,fresh) : c;
+    })}),false,"desk");
+  },[update]);
 
   useEffect(() => {
-    loadFeed().then((f) => applyFeed(f, true)).catch(() => { /* offline: cached list stays */ });
+    loadFeed().then((f) => applyFeed(f)).catch(() => { /* offline: cached list stays */ });
   }, [applyFeed]);
 
   const runSync = useCallback(async () => {
@@ -129,7 +114,7 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
       const before = new Set(catalog.map((c) => c.key));
       const feed = await loadFeed();
       const fresh = feed.opportunities.filter((o) => !before.has(o.key || cfpKey(o.cfp_url)));
-      applyFeed(feed, true);
+      applyFeed(feed);
       update((w) => ({
         ...w,
         lastSync: Date.now(),
@@ -236,13 +221,13 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
   );
 
   const titles: Record<string, [string, string]> = {
-    overview: ["Speaking overview", "Welcome back, Kavisha. Here is what needs you this week."],
+    overview: ["Speaking overview", "Your upcoming deadlines, submissions, and tasks."],
     table: [filters.category === "all" ? "Pipeline" : catLabel(filters.category), "Every CFP you are tracking. Click a cell to edit it."],
     calendar: ["Calendar", "CFP deadlines in orange, event days in navy."],
     tasks: ["Submitted & tasks", "What is left to do for talks already in flight."],
     agent: ["Agent feed", sourceNote],
     board: ["My board", "CFPs you shortlisted. Pick a topic, write the abstract, submit. Drag cards as you go."],
-    apply: ["Apply", "Pick one of your talks, paste the proposal, tick the checks, submit on the CFP site."],
+    apply: ["Apply", "Prepare your proposal and submit it on the organiser’s CFP site."],
     picks: ["This week's picks", "Featured community CFPs, good first stages closing soon, and a digest to share."],
     explore: [mode === "desk" ? "All open CFPs" : "Open CFPs", `Every CFP still open across the agent's sources, soonest deadline first. ${updated}`],
     foryou: ["Find your CFP", `Tell us what you talk about and we'll rank the open CFPs for you. ${updated}`],
@@ -430,7 +415,7 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
           cfp={openCfp}
           onClose={() => setOpenId(null)}
           onMove={(s) => move(openCfp.id, s)}
-          onStarter={(abstract) => !openCfp.notes.abstract && patchCfp(openCfp.id, { notes: { ...openCfp.notes, abstract } }, false)}
+          onAbstract={(abstract) => patchCfp(openCfp.id, { notes: { ...openCfp.notes, abstract } }, false)}
         />
       )}
       {adding && <AddCfpDialog onClose={() => setAdding(false)} onAdd={addCfp} />}

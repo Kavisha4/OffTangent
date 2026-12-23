@@ -136,6 +136,8 @@ export const EMPTY_NOTES: Notes = { title: "", audience: "", abstract: "", freef
 export type BioLength = "short" | "medium" | "long";
 
 export interface Application {
+  speakerBio?: string;
+  organiserNote?: string;
   talk?: string;
   short?: string;
   takeaways?: string;

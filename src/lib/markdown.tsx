@@ -54,33 +54,3 @@ export function Markdown({ source }: { source: string }) {
   flush();
   return <div className="text-[13.5px] leading-[1.6]">{blocks}</div>;
 }
-
-export function starterOutline(c: { name: string; theme: string; requirements: string; city: string; format: string }): string {
-  return [
-    `# Working title for ${c.name}`,
-    "",
-    `Theme from the CFP: ${c.theme || "not stated, check the CFP page"}`,
-    `They ask for: ${c.requirements || "not stated"}`,
-    "",
-    "## The one idea",
-    "What should someone believe or be able to do after your talk? One sentence.",
-    "",
-    "## Why you",
-    "- A project, incident or mistake you lived through",
-    "- One number or result you can stand behind",
-    "",
-    "## Outline",
-    "1. The problem, told as a short story",
-    "2. What you tried first and why it broke",
-    "3. What worked, with one concrete example",
-    "4. What the audience can try on Monday",
-    "",
-    "## Takeaways",
-    "- ",
-    "- ",
-    "- ",
-    "",
-    "## Audience level",
-    "Beginner / Intermediate / Advanced, and what they should already know.",
-  ].join("\n");
-}

@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { daysUntil, range, short } from "../lib/dates";
 import { byDeadline, isOpen } from "../lib/filter";
-import { Markdown, starterOutline } from "../lib/markdown";
+
 import type { Cfp, Stage } from "../types";
 import { Badge, Btn, Countdown, CoverPill, catLabel, cx } from "./ui";
 
 const COLUMNS: { id: string; label: string; hint: string; stages: Stage[]; drop: Stage }[] = [
   { id: "found", label: "Open CFPs found", hint: "The agent found these. Pick what excites you.", stages: ["Discovered"], drop: "Discovered" },
   { id: "short", label: "Shortlisted", hint: "Worth a proposal. Check the topic fits you.", stages: ["Shortlisted"], drop: "Shortlisted" },
-  { id: "draft", label: "Drafting abstract", hint: "Use the starter outline. Ship it before the deadline.", stages: ["Drafting"], drop: "Drafting" },
+  { id: "draft", label: "Drafting abstract", hint: "Write your abstract before the deadline.", stages: ["Drafting"], drop: "Drafting" },
   { id: "sent", label: "Submitted", hint: "Done. Now wait, and prep the next one.", stages: ["Submitted", "Accepted", "Rejected"], drop: "Submitted" },
 ];
 
@@ -125,21 +125,15 @@ export function Board({ cfps, onMove, onOpen, flashIds }: {
   );
 }
 
-export function DetailModal({ cfp, onClose, onMove, onStarter }: {
-  cfp: Cfp; onClose: () => void; onMove: (s: Stage) => void; onStarter: (outline: string) => void;
+export function DetailModal({ cfp, onClose, onMove, onAbstract }: {
+  cfp: Cfp; onClose: () => void; onMove: (s: Stage) => void; onAbstract: (abstract: string) => void;
 }) {
-  const [outline, setOutline] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
   }, [onClose]);
 
-  const open = () => { const o = starterOutline(cfp); setOutline(o); onStarter(o); };
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(outline || ""); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { setCopied(false); }
-  };
   const nextStage: Partial<Record<Stage, Stage>> = { Discovered: "Shortlisted", Shortlisted: "Drafting", Drafting: "Submitted" };
   const next = nextStage[cfp.stage];
 
@@ -174,18 +168,12 @@ export function DetailModal({ cfp, onClose, onMove, onStarter }: {
         <div className="px-5 py-4 text-[13.5px]">
           <p><span className="text-slate">What they want to hear about: </span>{cfp.theme}</p>
           <p className="mt-1.5"><span className="text-slate">What to send: </span>{cfp.requirements}</p>
-          {outline && (
-            <div className="mt-4 rounded-sm border border-line bg-sunken px-4 py-2">
-              <div className="flex items-center justify-between border-b border-line/70 pb-1.5">
-                <span className="text-[12px] font-semibold">Starter outline</span>
-                <Btn size="sm" onClick={copy}>{copied ? "Copied" : "Copy"}</Btn>
-              </div>
-              <Markdown source={outline} />
-            </div>
-          )}
+          <label className="mt-4 block">Your abstract
+            <textarea className="block w-full rounded-sm border border-line p-3" rows={5}
+              value={cfp.notes.abstract} onChange={e=>onAbstract(e.target.value)} />
+          </label>
         </div>
         <footer className="flex flex-wrap items-center gap-2 border-t border-line px-5 py-3">
-          {!outline && <Btn tone="accent" onClick={open}>Open starter outline</Btn>}
           {next && <Btn onClick={() => onMove(next)}>Move to {next === "Drafting" ? "Drafting abstract" : next}</Btn>}
           <a href={cfp.cfpUrl} target="_blank" rel="noreferrer" className="ml-auto text-[12.5px] text-slate underline decoration-line-strong underline-offset-2 hover:text-navy">CFP page ↗</a>
         </footer>

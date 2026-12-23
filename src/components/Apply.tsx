@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { daysUntil, range, short, today } from "../lib/dates";
-import { BIOS, ORGANISER_MESSAGE, caveat, mustCheck, suggestTalks } from "../lib/talks";
 import { defaultTasks } from "../data/sample";
-import type { BioLength, Cfp } from "../types";
+import type { Cfp } from "../types";
 import { STAY, TRAVEL } from "../types";
 import { Panel } from "./Overview";
 import { Btn, Countdown, CoverPill, StageDot, StageSelect, cx } from "./ui";
@@ -46,7 +45,7 @@ export function ApplyPage({ cfps, selected, onSelect, onPatch }: {
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-medium">{c.name}</span>
-                    <span className="flex items-center gap-1.5 text-[11.5px] text-slate"><StageDot stage={c.stage} />{c.stage}{c.apply?.talk ? ` · ${c.apply.talk}` : ""}</span>
+                    <span className="flex items-center gap-1.5 text-[11.5px] text-slate"><StageDot stage={c.stage} />{c.stage}</span>
                   </span>
                   <Countdown date={c.cfpClose} compact />
                 </button>
@@ -55,7 +54,7 @@ export function ApplyPage({ cfps, selected, onSelect, onPatch }: {
           </ul>
         </div>
         <p className="px-1 text-[11.5px] leading-relaxed text-slate">
-          Drafts first, then shortlisted, then the agent's picks by deadline. Nothing is ever submitted for you: you paste and press submit on the CFP site.
+          Drafts first, then shortlisted, then your other open calls by deadline. Nothing is ever submitted for you: you paste and press submit on the CFP site.
         </p>
       </div>
       <Workspace key={current.id} cfp={current} onPatch={(p) => onPatch(current.id, p)} />
@@ -68,27 +67,13 @@ const CHECKS = [
   ["cover", "Travel and hotel recorded (set the pills above)"],
   ["tailor", "First line of the abstract speaks to this event's audience or theme"],
   ["length", "Talk length matches what they ask for"],
-  ["rules", "Wording rules from the talk's status respected"],
   ["sent", "Submitted on the CFP site myself"],
 ] as const;
 
 function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => void }) {
   const a = cfp.apply || {};
-  const ranked = suggestTalks(cfp);
-  const [showAll, setShowAll] = useState(false);
   const [pickNote, setPickNote] = useState(cfp.pick?.note || "");
-  const chosen = ranked.find((r) => r.talk.code === a.talk)?.talk;
-  const bio: BioLength = a.bio || "short";
   const setApply = (p: Partial<NonNullable<Cfp["apply"]>>) => onPatch({ apply: { ...a, ...p } });
-
-  const useTalk = (code: string) => {
-    const t = ranked.find((r) => r.talk.code === code)!.talk;
-    onPatch({
-      stage: cfp.stage === "Discovered" || cfp.stage === "Shortlisted" ? "Drafting" : cfp.stage,
-      apply: { ...a, talk: code, short: t.short, takeaways: t.takeaways.map((x, i) => `${i + 1}. ${x}`).join("\n") },
-      notes: { ...cfp.notes, title: t.title, audience: t.audience, abstract: t.abstract },
-    });
-  };
 
   const checks = new Set(a.checks || []);
   if (cfp.travel !== "TBD" && cfp.stay !== "TBD") checks.add("cover");
@@ -103,10 +88,6 @@ function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => v
     apply: { ...a, checks: [...new Set([...(a.checks || []), "sent"])], submittedOn: today() },
   });
 
-  const message = ORGANISER_MESSAGE
-    .replace("[event]", cfp.name)
-    .replace("[talk title]", cfp.notes.title || "[talk title]");
-  const shown = showAll ? ranked : ranked.slice(0, 3);
   const done = cfp.stage === "Submitted" || cfp.stage === "Accepted" || cfp.stage === "Rejected";
 
   return (
@@ -127,63 +108,24 @@ function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => v
           </Fact>
           <Fact label="Status"><StageSelect value={cfp.stage} onChange={(stage) => onPatch({ stage })} /></Fact>
         </dl>
-        {cfp.agentNote && <p className="mt-3 whitespace-pre-line border-t border-line pt-2 text-[12px] text-slate">{cfp.agentNote}</p>}
+
       </div>
 
-      <Panel title="1. Pick a talk" right={<button className="text-[12px] text-slate hover:text-navy cursor-pointer" onClick={() => setShowAll(!showAll)}>{showAll ? "Best 3" : `All ${ranked.length} talks`}</button>}>
-        <ul className="flex flex-col gap-2">
-          {shown.map(({ talk, why }, i) => {
-            const on = talk.code === a.talk;
-            const warn = caveat(talk);
-            return (
-              <li key={talk.code} className={cx("rounded-sm border px-3 py-2.5", on ? "border-ver bg-sunken" : "border-line")}>
-                <div className="flex items-start gap-3">
-                  <span className="num mt-0.5 text-[11px] text-slate">{talk.code}</span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] font-medium">{talk.title}</p>
-                    <p className="text-[11.5px] text-slate">{[talk.track, talk.level].filter(Boolean).join(" · ")}{why.length ? <span className="text-ver"> · matches {why.join(", ")}</span> : i === 0 && !why.length ? " · no strong match, pick by hand" : ""}</p>
-                    {warn && (mustCheck(talk)
-                      ? <p className="mt-1 text-[11.5px] text-navy"><span className="font-semibold text-ver">Check first: </span>{warn}</p>
-                      : <p className="mt-1 text-[11.5px] text-slate">{warn}</p>)}
-                    {talk.draft_note && <p className="mt-1 text-[11.5px] text-slate">{talk.draft_note}</p>}
-                  </div>
-                  <Btn size="sm" tone={on ? "ghost" : "default"} disabled={on} onClick={() => useTalk(talk.code)}>{on ? "Using" : a.talk ? "Switch" : "Use this talk"}</Btn>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {a.talk && <p className="mt-2 text-[11.5px] text-slate">Switching replaces the title, abstract and takeaways below. Ctrl+Z brings the old ones back.</p>}
-      </Panel>
-
-      <Panel title="2. Your proposal" right={<span className="text-[11.5px] text-slate">{chosen ? `from ${chosen.code}, edit freely` : "pick a talk to fill this in"}</span>}>
+      <Panel title="Your proposal">
         <div className="flex flex-col gap-4">
           <CopyField label="Title" value={cfp.notes.title} onChange={(title) => onPatch({ notes: { ...cfp.notes, title } })} unit="chars" />
           <CopyField label="Short abstract" value={a.short || ""} onChange={(short) => setApply({ short })} rows={3} unit="chars" />
           <CopyField label="Abstract" value={cfp.notes.abstract} onChange={(abstract) => onPatch({ notes: { ...cfp.notes, abstract } })} rows={9} unit="words" />
           <CopyField label="Takeaways" value={a.takeaways || ""} onChange={(takeaways) => setApply({ takeaways })} rows={4} unit="words" />
           <CopyField label="Audience" value={cfp.notes.audience} onChange={(audience) => onPatch({ notes: { ...cfp.notes, audience } })} unit="chars" />
-          <CopyField
-            label="Speaker bio"
-            value={BIOS[bio]}
-            readOnly
-            rows={bio === "long" ? 8 : 3}
-            unit="words"
-            right={
-              <div className="flex rounded-xs border border-line p-px text-[11.5px]">
-                {(["short", "medium", "long"] as const).map((b) => (
-                  <button key={b} onClick={() => setApply({ bio: b })} className={cx("rounded-[1px] px-2 capitalize cursor-pointer", bio === b ? "bg-navy text-white" : "text-slate")}>{b}</button>
-                ))}
-              </div>
-            }
-          />
-          <CopyField label="Note to organisers (fill the brackets)" value={message} readOnly rows={4} unit="words" />
+          <CopyField label="Speaker bio" value={a.speakerBio || ""} onChange={speakerBio=>setApply({speakerBio})} rows={4} unit="words" />
+          <CopyField label="Note to organisers" value={a.organiserNote || ""} onChange={organiserNote=>setApply({organiserNote})} rows={4} unit="words" />
         </div>
       </Panel>
 
-      <Panel title="3. Before you submit">
+      <Panel title="Before you submit">
         <ul className="flex flex-col gap-1.5">
-          {CHECKS.filter(([k]) => k !== "rules" || (chosen && mustCheck(chosen))).map(([k, label]) => (
+          {CHECKS.map(([k, label]) => (
             <li key={k}>
               <label className="flex items-start gap-2.5 text-[13px] cursor-pointer">
                 <input type="checkbox" className="mt-0.5 accent-[var(--color-ver)]" checked={checks.has(k)} disabled={k === "cover"} onChange={() => toggle(k)} />
@@ -282,9 +224,9 @@ function CopyField({ label, value, onChange, readOnly, rows = 1, unit, right }: 
         <span className="ml-auto flex items-center gap-2">{right}<CopyBtn text={value} /></span>
       </div>
       {rows === 1 ? (
-        <input value={value} readOnly={readOnly} onChange={(e) => onChange?.(e.target.value)} className={cx(cls, "h-9")} />
+        <input aria-label={label} value={value} readOnly={readOnly} onChange={(e) => onChange?.(e.target.value)} className={cx(cls, "h-9")} />
       ) : (
-        <textarea value={value} readOnly={readOnly} rows={rows} onChange={(e) => onChange?.(e.target.value)} className={cx(cls, "resize-y", readOnly && "bg-sunken text-slate")} />
+        <textarea aria-label={label} value={value} readOnly={readOnly} rows={rows} onChange={(e) => onChange?.(e.target.value)} className={cx(cls, "resize-y", readOnly && "bg-sunken text-slate")} />
       )}
     </div>
   );

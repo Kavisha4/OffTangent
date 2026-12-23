@@ -24,13 +24,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 79,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; ai dev (coding, ai coding) fits L18/L17/L27; APAC: easy to reach",
-      "fit": [
-        "ai_agents",
-        "ai_dev"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -55,12 +49,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None; speakers pay travel",
-      "score": 75,
       "status": "Discovered",
-      "notes": "ai agents (aiworld) fits L07/L05/L01; India: easy to reach",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -85,13 +74,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 74,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; ai dev (copilot) fits L18/L17/L27",
-      "fit": [
-        "ai_agents",
-        "ai_dev"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -116,13 +99,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 74,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; ai dev (coding, ai coding) fits L18/L17/L27",
-      "fit": [
-        "ai_agents",
-        "ai_dev"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -147,13 +124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 70,
       "status": "Discovered",
-      "notes": "ai agents (data science) fits L07/L05/L01; women (women) fits L06/L07",
-      "fit": [
-        "ai_agents",
-        "women"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -178,13 +149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 69,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; community (devfest) fits L20/L15/L28",
-      "fit": [
-        "ai_agents",
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -209,13 +174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 69,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; community (open source) fits L20/L15/L28",
-      "fit": [
-        "ai_agents",
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -240,13 +199,7 @@
       "accommodation_covered": "Partial",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 69,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; community (devcon, devcon) fits L20/L15/L28",
-      "fit": [
-        "ai_agents",
-        "community"
-      ],
       "verified_note": "Travel or a place to stay on request, in writing before 30 Apr 2027 (organiser: 'we'll do our best to help').",
       "verified_on": "2026-12-17"
     },
@@ -271,12 +224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Free speaker pass; sponsors via kcdpune@gmail.com",
-      "score": 65,
       "status": "Discovered",
-      "notes": "sre platform (kcd) fits L02/L03; India: easy to reach",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "Free speaker pass; results 1 Jan; no vendor pitches; AI-written proposals disqualified (per open-cfps list).",
       "verified_on": "2026-12-17"
     },
@@ -301,12 +249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -331,12 +274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (machine learning) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -361,12 +299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -391,12 +324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -421,12 +349,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -451,12 +374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -481,12 +399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -511,12 +424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -541,12 +449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -571,12 +474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -601,12 +499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -631,12 +524,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -661,13 +549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "sre platform (devops) fits L02/L03; backend (database) fits I01/I05",
-      "fit": [
-        "sre_platform",
-        "backend"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -692,12 +574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -722,12 +599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -752,12 +624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -782,12 +649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -812,12 +674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 60,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -842,13 +699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 54,
       "status": "Discovered",
-      "notes": "women (women) fits L06/L07; community (tech conference) fits L20/L15/L28",
-      "fit": [
-        "women",
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -873,13 +724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not found",
-      "score": 54,
       "status": "Discovered",
-      "notes": "backend (scale) fits I01/I05; community (open source) fits L20/L15/L28",
-      "fit": [
-        "backend",
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -904,13 +749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 54,
       "status": "Discovered",
-      "notes": "women (women) fits L06/L07; community (community) fits L20/L15/L28",
-      "fit": [
-        "women",
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -935,12 +774,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "`travel_covered: false`; none needed",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (devops) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -965,12 +799,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (cloud native, cloud) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -995,12 +824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (cloud native, cloud) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1025,12 +849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "From KCD sponsor funds",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (kcd) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1055,12 +874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not needed",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (sre, reliability) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1085,12 +899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (kcd) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1115,12 +924,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (cloud native, cloud) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1145,12 +949,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (cloud native, cloud) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "Community event: no compensation or accommodation; free for speakers.",
       "verified_on": "2026-12-17"
     },
@@ -1175,12 +974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not needed",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (cloud native, cloud) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1205,12 +999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not needed",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (observability) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1235,12 +1024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not needed",
-      "score": 50,
       "status": "Discovered",
-      "notes": "sre platform (platform engineering, platform) fits L02/L03",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1265,12 +1049,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 45,
       "status": "Discovered",
-      "notes": "backend (spring) fits I01/I05",
-      "fit": [
-        "backend"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1295,12 +1074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 45,
       "status": "Discovered",
-      "notes": "backend (spring) fits I01/I05",
-      "fit": [
-        "backend"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1325,12 +1099,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not needed",
-      "score": 45,
       "status": "Discovered",
-      "notes": "backend (golang) fits I01/I05",
-      "fit": [
-        "backend"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1355,12 +1124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1385,12 +1149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (pycon) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1415,12 +1174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1445,12 +1199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1475,12 +1224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1505,12 +1249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (devfest) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1535,12 +1274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1565,12 +1299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1595,12 +1324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (devfest) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1625,12 +1349,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1655,12 +1374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (pycon) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1685,12 +1399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (owasp) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1715,12 +1424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (pycon) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1745,12 +1449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1775,12 +1474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (devfest) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1805,12 +1499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (owasp, appsec) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1835,12 +1524,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1865,12 +1549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1895,12 +1574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (open source) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1925,12 +1599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (aws community day, community) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1955,12 +1624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, cyber) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -1985,12 +1649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (foss) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2015,12 +1674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (pycon) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2045,12 +1699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (devsecops) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2075,12 +1724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Need-based",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (pycon) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2105,12 +1749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2135,12 +1774,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2165,12 +1799,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2195,12 +1824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2225,12 +1849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security, bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2255,12 +1874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (cyber) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2285,12 +1899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2315,12 +1924,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (bsides) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2345,12 +1949,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2375,12 +1974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "security (security) fits L06",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2405,12 +1999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 42,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2435,10 +2024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 15,
       "status": "Discovered",
-      "notes": "India: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2463,10 +2049,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 15,
       "status": "Discovered",
-      "notes": "India: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2491,12 +2074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 10,
       "status": "Discovered",
-      "notes": "ai agents (ai) fits L07/L05/L01; academic paper track",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2521,12 +2099,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 10,
       "status": "Discovered",
-      "notes": "ai agents (data science) fits L07/L05/L01; academic paper track",
-      "fit": [
-        "ai_agents"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2551,10 +2124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 5,
       "status": "Discovered",
-      "notes": "APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2579,10 +2149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 5,
       "status": "Discovered",
-      "notes": "APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2607,10 +2174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 5,
       "status": "Discovered",
-      "notes": "APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2635,10 +2199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 5,
       "status": "Discovered",
-      "notes": "APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2663,10 +2224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 5,
       "status": "Discovered",
-      "notes": "APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2691,12 +2249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 2,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28; mostly m365: not her topics",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2721,12 +2274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 2,
       "status": "Discovered",
-      "notes": "community (community) fits L20/L15/L28; mostly m365: not her topics",
-      "fit": [
-        "community"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2751,10 +2299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2779,10 +2324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2807,10 +2349,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2835,10 +2374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2863,10 +2399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2891,10 +2424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2919,10 +2449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2947,10 +2474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -2975,13 +2499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3006,10 +2524,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3034,10 +2549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3062,10 +2574,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3090,10 +2599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3118,10 +2624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3146,10 +2649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3174,10 +2674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3202,10 +2699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "mostly m365: not her topics",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3230,10 +2724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3258,10 +2749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3286,10 +2774,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3314,10 +2799,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3342,13 +2824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3373,10 +2849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3401,13 +2874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3432,10 +2899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "mostly react: not her topics; APAC: easy to reach",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3460,10 +2924,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not mentioned",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3488,10 +2949,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3516,10 +2974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3544,10 +2999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3572,10 +3024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3600,10 +3049,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3628,10 +3074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3656,10 +3099,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3684,10 +3124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3712,10 +3149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3740,10 +3174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3768,10 +3199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3796,10 +3224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3824,10 +3249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3852,10 +3274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3880,10 +3299,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None by default; case by case for non-European speakers; none for company speakers",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3908,10 +3324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "One complimentary pass per accepted speaker; LF Travel Fund",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3936,10 +3349,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3964,10 +3374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -3992,10 +3399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4020,10 +3424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4048,10 +3449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Free entry; outreach scholarship for travel opens with registration",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4076,10 +3474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4104,10 +3499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4132,10 +3524,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not found",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4160,10 +3549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4188,12 +3574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (platform) fits L02/L03; mostly power platform: not her topics; power platform: off-topic",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4218,10 +3599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4246,13 +3624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4277,10 +3649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4305,10 +3674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4333,12 +3699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "security (security) fits L06; food security: off-topic",
-      "fit": [
-        "security"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4363,10 +3724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4391,10 +3749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4419,10 +3774,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4447,10 +3799,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4475,10 +3824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4503,10 +3849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4531,10 +3874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4559,10 +3899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "mostly design: not her topics",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4587,10 +3924,7 @@
       "accommodation_covered": "Yes",
       "submission_requirements": "",
       "speaker_support": "Travel and accommodation for non-local speakers, except lightning-talk-only speakers",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4615,12 +3949,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (platform) fits L02/L03; mostly power platform: not her topics; power platform: off-topic",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4645,10 +3974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4673,10 +3999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "mostly mobile: not her topics",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4701,10 +4024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Fee waived; \"Supplemental financial support for travel\" on request",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4729,10 +4049,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4757,12 +4074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Economy travel, hotel, airport transport",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (cncf) fits L02/L03; travel fund: off-topic",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4787,13 +4099,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4818,10 +4124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4846,10 +4149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4874,12 +4174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (platform) fits L02/L03; mostly power platform: not her topics; power platform: off-topic",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4904,10 +4199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4932,10 +4224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4960,10 +4249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -4988,10 +4274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5016,10 +4299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5044,10 +4324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5072,10 +4349,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "No travel or hotel",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5100,10 +4374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5128,10 +4399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5156,10 +4424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5184,10 +4449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5212,10 +4474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5240,10 +4499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5268,12 +4524,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (platform) fits L02/L03; mostly power platform: not her topics; power platform: off-topic; India: easy to reach",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5298,10 +4549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5326,10 +4574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5354,10 +4599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5382,10 +4624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5410,10 +4649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5438,10 +4674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5466,10 +4699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5494,10 +4724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5522,10 +4749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5550,10 +4774,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5578,10 +4799,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5606,10 +4824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5634,10 +4849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Verified close",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5662,10 +4874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5690,10 +4899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5718,10 +4924,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5746,10 +4949,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5774,10 +4974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5802,10 +4999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5830,13 +5024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (ai, agentic) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5861,10 +5049,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5889,10 +5074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5917,10 +5099,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5945,10 +5124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "mostly react: not her topics",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -5973,10 +5149,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "Registration only, no travel",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "scholarship: off-topic",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6001,12 +5174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (platform) fits L02/L03; mostly power platform: not her topics; power platform: off-topic",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6031,10 +5199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6059,10 +5224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6087,10 +5249,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "None seen",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6115,10 +5274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6143,10 +5299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6171,10 +5324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6199,10 +5349,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6227,10 +5374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6255,13 +5399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "ai agents (agent) fits L07/L05/L01; sre platform (platform) fits L02/L03; power platform: off-topic",
-      "fit": [
-        "ai_agents",
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6286,10 +5424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6314,10 +5449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6342,10 +5474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6370,10 +5499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6398,10 +5524,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "No travel or hotel",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6426,10 +5549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6454,10 +5574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6482,10 +5599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6510,10 +5624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6538,10 +5649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6566,10 +5674,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6594,10 +5699,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6622,10 +5724,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6650,10 +5749,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6678,10 +5774,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6706,10 +5799,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6734,10 +5824,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6762,12 +5849,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Verified",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "sre platform (cloud) fits L02/L03; academic paper track",
-      "fit": [
-        "sre_platform"
-      ],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6792,10 +5874,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6820,10 +5899,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6848,10 +5924,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6876,10 +5949,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "No travel or hotel",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6904,10 +5974,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6932,10 +5999,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6960,10 +6024,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "Not stated",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -6988,10 +6049,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7016,10 +6074,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7044,10 +6099,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7072,10 +6124,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7100,10 +6149,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7128,10 +6174,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7156,10 +6199,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7184,10 +6224,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7212,10 +6249,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7240,10 +6274,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7268,10 +6299,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7296,10 +6324,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7324,10 +6349,7 @@
       "accommodation_covered": "No",
       "submission_requirements": "",
       "speaker_support": "No travel or hotel",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7352,10 +6374,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7380,10 +6399,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7408,10 +6424,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7436,10 +6449,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7464,10 +6474,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7492,10 +6499,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7520,10 +6524,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7548,10 +6549,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7576,10 +6574,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7604,10 +6599,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7632,10 +6624,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     },
@@ -7660,10 +6649,7 @@
       "accommodation_covered": "Unknown",
       "submission_requirements": "",
       "speaker_support": "",
-      "score": 0.0,
       "status": "Discovered",
-      "notes": "",
-      "fit": [],
       "verified_note": "",
       "verified_on": ""
     }

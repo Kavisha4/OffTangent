@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { range, short } from "../lib/dates";
-import { Markdown, starterOutline } from "../lib/markdown";
+import { Markdown } from "../lib/markdown";
 import type { Cfp, Notes } from "../types";
 import { STAY, TRAVEL } from "../types";
 import { Btn, Countdown, CoverPill, StageSelect, catLabel, cx } from "./ui";
@@ -80,9 +80,7 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
                     <button key={t} onClick={() => setTab(t)} className={cx("rounded-[1px] px-2 capitalize cursor-pointer", tab === t ? "bg-navy text-white" : "text-slate")}>{t}</button>
                   ))}
                 </div>
-                {!n.abstract.trim() && (
-                  <button onClick={() => set({ abstract: starterOutline(cfp) })} className="text-[11.5px] text-ver underline underline-offset-2 cursor-pointer">Use starter outline</button>
-                )}
+
               </div>
             }
           >

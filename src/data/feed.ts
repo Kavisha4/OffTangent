@@ -1,4 +1,4 @@
-// The agent's data file: every open CFP from public lists, scored for Kavisha.
+// The agent's data file: every open CFP from public lists, with event and funding details.
 // Written by `speak discover` (src/career_os/agents/speaking/discovery.py) and refreshed daily.
 // Served beside the page as ./data/open-cfps.json, so it loads on the hosted link too.
 
@@ -31,8 +31,7 @@ export function feedToCfp(o: FeedOpportunity): Cfp {
   const c = opportunityToCfp(o);
   const key = o.key || cfpKey(o.cfp_url);
   const notes = [o.verified_note && `Checked on the CFP page${o.verified_on ? ` (${o.verified_on})` : ""}: ${o.verified_note}`,
-    o.speaker_support && !/not stated|not found/i.test(o.speaker_support) && `Speaker support: ${o.speaker_support}`,
-    o.notes && `Why it fits: ${o.notes}`].filter(Boolean).join("\n");
+    o.speaker_support && !/not stated|not found/i.test(o.speaker_support) && `Speaker support: ${o.speaker_support}`].filter(Boolean).join("\n");
   return {
     ...c,
     id: `cfp_${key.replace(/[^a-z0-9]+/gi, "_").slice(0, 80)}`,
