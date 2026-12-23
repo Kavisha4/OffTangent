@@ -109,9 +109,9 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
           </Field>
         </div>
 
-        <footer className="flex items-center gap-2 border-t border-line px-5 py-2.5 text-[12px] text-slate">
-          <span className="num">{saved ? `saved locally · ${new Date(saved).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "autosaves as you type"}</span>
-          <div className="ml-auto flex gap-2">
+        <footer className="flex flex-wrap items-center gap-2 border-t border-line px-5 py-2.5 text-[12px] text-slate">
+          <span className="num">{saved ? `edited · ${new Date(saved).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "autosaves as you type"}</span>
+          <div className="ml-auto flex flex-wrap gap-2">
             {confirmDel ? (
               <>
                 <span className="self-center">Remove this CFP?</span>
@@ -121,7 +121,12 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
             ) : (
               <Btn size="sm" tone="ghost" onClick={() => setConfirmDel(true)}>Remove CFP</Btn>
             )}
-            <Btn size="sm" tone="accent" onClick={onApply}>Apply with a talk →</Btn>
+            <Btn size="sm" onClick={onApply}>Prepare proposal</Btn>
+            {/^https?:\/\//i.test(cfp.cfpUrl) ? (
+              <a href={cfp.cfpUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center rounded-xs bg-ver px-3 py-1.5 font-medium text-white"
+                aria-label={`Apply with a talk at ${cfp.name} (opens in a new tab)`}>Apply with a talk ↗</a>
+            ) : <span className="self-center">Application link unavailable</span>}
             <Btn size="sm" tone="primary" onClick={onClose}>Done</Btn>
           </div>
         </footer>
