@@ -5,6 +5,18 @@ import {authRoute, sessionOwner} from './google-auth.js';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (['GET','HEAD'].includes(request.method) && ['/', '/index.html', '/login'].includes(url.pathname)) {
+      if (await sessionOwner(request, env)) {
+        return new Response(null, {status:302, headers:{Location:'/member','Cache-Control':'private, no-store',Vary:'Cookie'}});
+      }
+      if (url.pathname !== '/login') {
+        const asset = await env.ASSETS.fetch(request);
+        const page = new Response(asset.body, asset);
+        page.headers.set('Cache-Control','private, no-store');
+        page.headers.append('Vary','Cookie');
+        return page;
+      }
+    }
     if(url.pathname === "/login" || url.pathname.startsWith("/auth/")) return authRoute(request, env, url.pathname);
     if (!/^\/member(?:\/|$)/.test(url.pathname)) return env.ASSETS.fetch(request);
     const owner = await sessionOwner(request,env);
