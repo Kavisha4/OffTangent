@@ -1,3 +1,4 @@
+import {readObject} from './request-security.js';
 import {createRemoteJWKSet, jwtVerify} from 'jose';
 
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
@@ -20,9 +21,9 @@ export async function authRoute(request, env, path) {
   if (path === '/login' && request.method === 'GET') {
     const nonce = token();
     const configured = /^[\w.-]+\.apps\.googleusercontent\.com$/.test(client);
-    const content = configured ? '<div id="google"></div><p id="status" role="status"></p>' : '<p>Google sign-in is awaiting activation. Please check back soon.</p>';
-    const script = configured ? `<script>function init(){google.accounts.id.initialize({client_id:${JSON.stringify(client)},nonce:${JSON.stringify(nonce)},callback:async({credential})=>{try{const res=await fetch('/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})});if(!res.ok)throw Error();location.replace('/member')}catch{document.querySelector('#status').textContent='Sign-in failed. Refresh this page and try again.'}}});google.accounts.id.renderButton(document.querySelector('#google'),{theme:'filled_black',size:'large',shape:'pill'})}</script><script async src="https://accounts.google.com/gsi/client" onload="init()"></script>` : '';
-    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join Off Tangent</title><link rel="stylesheet" href="/studio-auth.css"><body class="auth-shell"><header><a href="/" class="studio-brand"><i>↗</i> Off Tangent</a></header><main class="auth-card"><aside class="stage-art" aria-hidden="true"><em>Speaker<br/>access.</em></aside><section><small>MEMBER SIGN-IN</small><h1>Welcome to<br/>Off Tangent.</h1><p>Sign in to discover calls, save opportunities, and track your submissions.</p>${content}<a class="back" href="/">← Back to community home</a></section></main></body>${script}</html>`, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Set-Cookie':cookie(nonceCookie,nonce,600)}});
+    const content = configured ? `<div id="google" data-client="${client}" data-nonce="${nonce}"></div><p id="status" role="status"></p>` : '<p>Google sign-in is awaiting activation.</p>';
+    const script = configured ? '<script defer src="https://accounts.google.com/gsi/client"></script><script defer src="/google-login.js"></script>' : '';
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join Off Tangent</title><link rel="stylesheet" href="/studio-auth.css"><body class="auth-shell"><header><a href="/" class="studio-brand"><i>↗</i> Off Tangent</a></header><main class="auth-card"><aside class="stage-art" aria-hidden="true"><em>Speaker<br/>access.</em></aside><section><small>MEMBER SIGN-IN</small><h1>Welcome to<br/>Off Tangent.</h1><p>Sign in to discover calls, save opportunities, and track your submissions.</p>${content}<a class="back" href="/">← Back to community home</a><p>Shared picks are visible to other members. Keep confidential information out of submissions and notes.</p></section></main></body>${script}</html>`, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Set-Cookie':cookie(nonceCookie,nonce,600)}});
   }
   if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin)return new Response('Forbidden',{status:403});
   if(path==='/auth/logout'){
@@ -31,9 +32,10 @@ export async function authRoute(request, env, path) {
     return new Response(null,{status:204,headers:{'Set-Cookie':cookie(sessionCookie,'',0)}});
   }
   if(path!=='/auth/google'||!client)return new Response('Sign-in unavailable',{status:503});
+  const {credential}=await readObject(request,16384);
   let owner;
   try {
-    const {credential}=await request.json();
+
     const {payload}=await jwtVerify(credential,keys,{algorithms:['RS256'],audience:client,issuer:['https://accounts.google.com','accounts.google.com'],requiredClaims:['exp','sub','nonce']});
     if(!payload.sub || payload.nonce!==read(request,nonceCookie))throw Error();
     owner='google:'+payload.sub;

@@ -2,8 +2,21 @@ import feed from './database/feed.json';
 
 import {authRoute, sessionOwner} from './google-auth.js';
 
+import {InputError, readObject, protect, profileInput, validSaved, validWorkspace} from './request-security.js';
+
 export default {
-  async fetch(request, env) {
+  async fetch(request,env) {
+    const path=new URL(request.url).pathname;
+    const privateRoute=path==='/login' || path.startsWith('/auth/') || /^\/member(?:\/|$)/.test(path);
+    try { return protect(await route(request,env),privateRoute); }
+    catch(error) {
+      if (!(error instanceof InputError)) console.error('Request failed',error?.name);
+      return protect(new Response(error instanceof InputError ? error.message : 'Request failed.',
+        {status:error instanceof InputError ? error.status : 500}),true);
+    }
+  }
+};
+async function route(request,env) {
     const url = new URL(request.url);
     if (['GET','HEAD'].includes(request.method) && ['/', '/index.html', '/login'].includes(url.pathname)) {
       if (await sessionOwner(request, env)) {
@@ -38,10 +51,10 @@ export default {
       return Response.json({picks,profile: profile ? JSON.parse(profile.data) : null, saved: saved.results, catalog: feed.opportunities}, {headers:{'Cache-Control':'private, no-store'}});
     }
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin) return new Response('Forbidden',{status:403});
-    const data = await request.json();
+    const data = await readObject(request,url.pathname==='/member/desk-state' ? 1800000 : 131072);
     if (url.pathname === '/member/desk-state') {
       const {state,revision}=data;
-      if (!Number.isSafeInteger(revision) || revision<0 || !Array.isArray(state?.desk?.cfps) || !Array.isArray(state?.community?.cfps)) return new Response('Invalid desk',{status:400});
+      if (!Number.isSafeInteger(revision) || revision<0 || !validWorkspace(state?.desk) || !validWorkspace(state?.community)) return new Response('Invalid desk',{status:400});
       const json=JSON.stringify(state);
       const change=revision===0
         ? await env.DB.prepare('INSERT OR IGNORE INTO speaker_desks(owner,revision,data) VALUES(?,1,?)').bind(owner,json).run()
@@ -49,13 +62,12 @@ export default {
       if(!change.meta.changes)return new Response('Your desk changed in another tab. Reload to use the latest version.',{status:409});
       return Response.json({revision:revision+1});
     }
-    if (url.pathname === '/member/profile'  && data.name?.trim() && Array.isArray(data.interests)) {
-      await env.DB.prepare('INSERT INTO profiles(owner,data) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').bind(owner,JSON.stringify(data)).run();
-    } else if (['/member/save','/member/edit'].includes(url.pathname) && /^https?:\/\//i.test(data.url) && data.title?.trim() && ['Interested','Drafting','Submitted','Accepted','Rejected'].includes(data.status)) {
+    if (url.pathname === '/member/profile') {
+      await env.DB.prepare('INSERT INTO profiles(owner,data) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').bind(owner,JSON.stringify(profileInput(data))).run();
+    } else if (['/member/save','/member/edit'].includes(url.pathname) && validSaved(data)) {
       const statement = url.pathname.endsWith('/edit') ? 'UPDATE saved SET title=?,status=?,deadline=?,notes=? WHERE owner=? AND url=?' : 'INSERT OR IGNORE INTO saved(title,status,deadline,notes,owner,url) VALUES(?,?,?,?,?,?)';
       const result = await env.DB.prepare(statement).bind(data.title,data.status,data.deadline,data.notes,owner,data.url).run();
       if(!result.meta.changes)return new Response('This entry already exists or could not be updated.',{status:409});
     } else return new Response('Invalid request',{status:400});
     return new Response(null,{status:204});
-  }
-};
+}
