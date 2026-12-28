@@ -37,7 +37,11 @@ async function route(request,env) {
       ? Response.redirect(new URL('/login',url),302)
       : new Response('Sign in required',{status:401});
     if (url.pathname === '/member') return env.ASSETS.fetch(new Request(new URL('/', url)));
-    if (url.pathname === '/member/feed' && request.method === 'GET') {
+    if (url.pathname === '/member/talks' && request.method === 'GET') {
+      const {results}=await env.DB.prepare('SELECT id,title,abstract,revision FROM talks WHERE owner=? ORDER BY title COLLATE NOCASE,id').bind(owner).all();
+      return Response.json(results);
+    }
+    if (url.pathname === '/member/feed'  && request.method === 'GET') {
       return Response.json(feed, {headers:{'Cache-Control':'private, no-store'}});
     }
     if (url.pathname === '/member/desk-state' && request.method === 'GET') {
@@ -61,6 +65,23 @@ async function route(request,env) {
         : await env.DB.prepare('UPDATE speaker_desks SET data=?, revision=revision+1 WHERE owner=? AND revision=?').bind(json,owner,revision).run();
       if(!change.meta.changes)return new Response('Your desk changed in another tab. Reload to use the latest version.',{status:409});
       return Response.json({revision:revision+1});
+    }
+    if (url.pathname === '/member/talks' || url.pathname === '/member/talks/remove') {
+      const {id,title,abstract,revision}=data;
+      if(typeof id!=='string' || !/^[a-f0-9-]{36}$/i.test(id) || !Number.isSafeInteger(revision) || revision<0)
+        return new Response('Invalid talk.',{status:400});
+      let statement;
+      if(url.pathname.endsWith('/remove')){
+        statement=env.DB.prepare('DELETE FROM talks WHERE owner=? AND id=? AND revision=?').bind(owner,id,revision);
+      } else {
+        if(typeof title!=='string' || !title.trim() || title.length>500 || typeof abstract!=='string' || abstract.length>24000)
+          return new Response('Enter a title (up to 500 characters) and an abstract of up to 24,000 characters.',{status:400});
+        statement=revision===0
+          ? env.DB.prepare('INSERT OR IGNORE INTO talks VALUES(?,?,?,?,1)').bind(owner,id,title.trim(),abstract)
+          : env.DB.prepare('UPDATE talks SET title=?,abstract=?,revision=revision+1 WHERE owner=? AND id=? AND revision=?').bind(title.trim(),abstract,owner,id,revision);
+      }
+      if(!(await statement.run()).meta.changes)return new Response('This version is no longer current. Refresh before editing.',{status:409});
+      return new Response(null,{status:204});
     }
     if (url.pathname === '/member/profile') {
       await env.DB.prepare('INSERT INTO profiles(owner,data) VALUES(?,?) ON CONFLICT(owner) DO UPDATE SET data=excluded.data').bind(owner,JSON.stringify(profileInput(data))).run();

@@ -1,3 +1,4 @@
+import {UseLibraryTalk} from './TalkLibrary';
 import { useState } from "react";
 import { daysUntil, range, short, today } from "../lib/dates";
 import { defaultTasks } from "../data/sample";
@@ -112,6 +113,7 @@ function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => v
       </div>
 
       <Panel title="Your proposal">
+        <UseLibraryTalk hasDraft={Boolean(cfp.notes.title || cfp.notes.abstract)} copy={talk=>onPatch({notes:{...cfp.notes,title:talk.title,abstract:talk.abstract}})}/>
         <div className="flex flex-col gap-4">
           <CopyField label="Title" value={cfp.notes.title} onChange={(title) => onPatch({ notes: { ...cfp.notes, title } })} unit="chars" />
           <CopyField label="Short abstract" value={a.short || ""} onChange={(short) => setApply({ short })} rows={3} unit="chars" />

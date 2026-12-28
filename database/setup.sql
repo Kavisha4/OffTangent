@@ -11,3 +11,4 @@ CREATE TRIGGER IF NOT EXISTS desk_update_picks AFTER UPDATE OF data ON speaker_d
   DELETE FROM community_picks WHERE owner=NEW.owner;
   INSERT OR REPLACE INTO community_picks SELECT NEW.owner,json_extract(value,'$.cfpUrl'),substr(json_extract(value,'$.pick.note'),1,1000),json_extract(value,'$.pick.at') FROM json_each(NEW.data,'$.desk.cfps') WHERE json_type(value,'$.pick.note')='text' AND json_type(value,'$.pick.at')='integer' AND json_type(value,'$.cfpUrl')='text';
 END;
+CREATE TABLE IF NOT EXISTS talks(owner TEXT NOT NULL,id TEXT NOT NULL,title TEXT NOT NULL,abstract TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(owner,id));

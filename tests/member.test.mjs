@@ -54,3 +54,14 @@ test('private routes enforce session, origin and input limits',async()=>{
  assert.equal((await call('/member/profile','first',{name:3})).status,400);
  assert.equal((await call('/member/save','first',{notes:'x'.repeat(150000)})).status,413);
 });
+test('talks are private, versioned and removable only by their owner',async()=>{
+ const call=fixture(),row={id:crypto.randomUUID(),revision:0,title:'Systems',abstract:'Private abstract'};
+ assert.equal((await call('/member/talks','first',row)).status,204);
+ assert.deepEqual(await(await call('/member/talks','second')).json(),[]);
+ assert.equal((await call('/member/talks/remove','second',{...row,revision:1})).status,409);
+ assert.equal((await call('/member/talks','first',{...row,revision:1,title:'Revised'})).status,204);
+ assert.equal((await call('/member/talks','first',{...row,revision:1})).status,409);
+ assert.equal((await(await call('/member/talks','first')).json())[0].title,'Revised');
+ assert.equal((await call('/member/talks/remove','first',{...row,revision:2})).status,204);
+ assert.deepEqual(await(await call('/member/talks','first')).json(),[]);
+});
