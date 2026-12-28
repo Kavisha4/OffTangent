@@ -4,11 +4,12 @@ import {fresh,type AppState} from './lib/store';
 import {feedToCfp} from './data/feed';
 import {defaultTasks} from './data/sample';
 import type {MemberProfile,Cfp,Stage} from './types';
-import type {Saved} from './Portal';
+import type {Saved} from './lib/planner';
 
 export default function SpeakerDesk({profile,saved,catalog}:{profile:MemberProfile;saved:Saved[];catalog:Cfp[]}) {
  const [initial,setInitial]=useState<AppState|null>(null);
  const [message,setMessage]=useState('');
+ const [selected,setSelected]=useState<string|null>(null);
  const revision=useRef(0), pending=useRef<AppState|null>(null), writing=useRef(false), conflict=useRef(false);
  useEffect(()=>{
   let active=true;
@@ -18,13 +19,20 @@ export default function SpeakerDesk({profile,saved,catalog}:{profile:MemberProfi
    const data=await res.json();
    if(!active)return;
    const state:AppState=data.state??fresh();
-   if(!data.state){
-    state.community.profile=profile;
-    state.desk.cfps=saved.map(row=>{
-     const c=catalog.find(c=>c.cfpUrl===row.url)??feedToCfp({page_id:null,event:row.title,cfp_url:row.url});
+   const target=new URLSearchParams(location.hash.slice(1)).get('proposal');
+   const eligible=data.state?saved.filter(row=>row.url===target):saved;
+   if(!data.state)state.community.profile=profile;
+   for(const row of eligible){
+    let c=state.desk.cfps.find(c=>c.cfpUrl===row.url);
+    if(!c){
+     const source=catalog.find(c=>c.cfpUrl===row.url)??feedToCfp({page_id:null,event:row.title,cfp_url:row.url});
      const stage=(row.status==='Interested'?'Shortlisted':row.status) as Stage;
-     return {...c,stage,cfpClose:row.deadline??'',tasks:defaultTasks(stage),notes:{...c.notes,freeform:row.notes}};
-    });
+     c={...source,stage,cfpClose:row.deadline??'',tasks:defaultTasks(stage),notes:{...source.notes,freeform:row.notes}};
+     state.desk.cfps.push(c);
+    }
+    if(row.url===target){
+     state.mode='desk';state.view='apply';state.views.desk='apply';setSelected(c.id);
+    }
    }
    revision.current=data.revision;
    setInitial(state);
@@ -57,6 +65,6 @@ export default function SpeakerDesk({profile,saved,catalog}:{profile:MemberProfi
   window.addEventListener('beforeunload',guard);
   return ()=>window.removeEventListener('beforeunload',guard);
  },[]);
- return <div className="speaker-desk"><div className="desk-toolbar"><a href="/member">← Member home</a><span role="status">{message}</span>{pending.current&&!conflict.current&&<button onClick={flush}>Retry save</button>}</div>
- {initial?<App initial={initial} persist={persist}/>:<p className="p-5">{message||'Opening speaker desk…'}</p>}</div>;
+ return <div className="speaker-desk"><div className="desk-toolbar"><a href="/member">← Member home</a><span role="status">{message}</span>{pending.current&&!writing.current&&!conflict.current&&<button onClick={flush}>Retry save</button>}</div>
+ {initial?<App selected={selected} initial={initial} persist={persist}/>:<p className="p-5">{message||'Opening speaker desk…'}</p>}</div>;
 }

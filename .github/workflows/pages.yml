@@ -22,6 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: sh pages/build.sh
       - name: Apply schema and deploy
         working-directory: pages

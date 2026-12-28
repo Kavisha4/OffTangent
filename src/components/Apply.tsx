@@ -10,8 +10,8 @@ import { Btn, Countdown, CoverPill, StageDot, StageSelect, cx } from "./ui";
 export function applyQueue(cfps: Cfp[]): Cfp[] {
   const order: Record<string, number> = { Drafting: 0, Shortlisted: 1, Discovered: 2 };
   return cfps
-    .filter((c) => c.stage in order && (daysUntil(c.cfpClose) ?? -1) >= 0)
-    .sort((a, b) => order[a.stage] - order[b.stage] || (daysUntil(a.cfpClose) ?? 99) - (daysUntil(b.cfpClose) ?? 99));
+    .filter((c) => c.stage in order && (daysUntil(c.cfpClose) ?? 0) >= 0)
+    .sort((a, b) => order[a.stage] - order[b.stage] || (daysUntil(a.cfpClose) ?? Infinity) - (daysUntil(b.cfpClose) ?? Infinity));
 }
 
 export function ApplyPage({ cfps, selected, onSelect, onPatch }: {

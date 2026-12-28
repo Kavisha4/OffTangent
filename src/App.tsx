@@ -21,9 +21,9 @@ import { resetCommunity, useAppState, type AppState } from "./lib/store";
 import type { Cfp, FeedItem, Filters, Stage } from "./types";
 import { NO_FILTERS } from "./types";
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export default function App({initial,persist}:{initial:AppState;persist:(state:AppState)=>void}) {
+
+export default function App({initial,persist,selected}:{selected:string|null;initial:AppState;persist:(state:AppState)=>void}) {
   const { state, setUi, update, undo, canUndo, patchCfp } = useAppState(initial,persist);
   const { mode, view } = state;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,7 +38,7 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
   const setFilters = (f: Filters) => setFiltersBy((x) => ({ ...x, [mode]: f }));
 
   const [openId, setOpenId] = useState<string | null>(null);
-  const [applyId, setApplyId] = useState<string | null>(null);
+  const [applyId, setApplyId] = useState<string | null>(selected);
   const [adding, setAdding] = useState(false);
   const [backup, setBackup] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -106,10 +106,6 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
     setSyncing(true);
     const startedIn = modeRef.current;
     try {
-      for (const src of ["developers.events", "confs.tech", "open-cfps (India first)"]) {
-        setCurrent(`reading ${src}`);
-        await wait(450);
-      }
       setCurrent(`GET ${FEED_URL}`);
       const before = new Set(catalog.map((c) => c.key));
       const feed = await loadFeed();
@@ -238,7 +234,7 @@ export default function App({initial,persist}:{initial:AppState;persist:(state:A
     <DeskEmpty
       hasAny={ws.cfps.length > 0}
       onAdd={() => setAdding(true)}
-      onSync={() => { setUi({ view: "agent" }); runSync(); }}
+      onSync={() => setUi({ view: "explore" })}
       onSample={() => update((w) => ({ ...w, cfps: [...seedCfps({ sample: true }), ...w.cfps] }))}
       onClear={() => setFilters(NO_FILTERS)}
     />
@@ -451,7 +447,7 @@ function DeskEmpty({ hasAny, onAdd, onSync, onSample, onClear }: {
   return (
     <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3">
       {[
-        { t: "Pull from your agent", d: "Loads today's open CFPs from the agent and adds the ones that fit your talks. Your edits are kept.", b: <Btn tone="primary" onClick={onSync}>Run sync now</Btn> },
+        { t: "Find an open CFP", d: "Browse calls and add an event to your pipeline.", b: <Btn tone="primary" onClick={onSync}>Browse open CFPs</Btn> },
         { t: "Add one by hand", d: "Paste a CFP link, deadline, event date, and whether travel and the hotel are covered.", b: <Btn onClick={onAdd}>+ Add CFP</Btn> },
         { t: "Try it with sample rows", d: "Eleven made-up events, marked sample, so you can feel the table, calendar and tasks. Remove them in one click.", b: <Btn onClick={onSample}>Load sample rows</Btn> },
       ].map((x) => (

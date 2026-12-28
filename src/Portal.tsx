@@ -3,6 +3,7 @@ import {useState,useEffect,lazy,Suspense} from 'react';
 import Landing from './Landing';
 import {feedToCfp} from './data/feed';
 import {CATEGORIES,NO_FILTERS,type Filters} from './types';
+import {today} from './lib/dates';
 import {matches} from './lib/filter';
 import {AskBar,ExploreList} from './components/Explore';
 import {EMPTY_PROFILE,INTERESTS,rank} from './lib/match';
@@ -10,7 +11,8 @@ import type {MemberProfile,Cfp} from './types';
 import './portal.css';
 
 const SpeakerDesk=lazy(()=>import('./SpeakerDesk'));
-export type Saved={url:string,title:string,status:string,deadline:string|null,notes:string};
+import {proposalLink,type Saved} from './lib/planner';
+import {DeadlinePlanner} from './components/DeadlinePlanner';
 const statuses=['Interested','Drafting','Submitted','Accepted','Rejected'];
 const supportFilters = [
  ['travel','Travel funded (full or partial)'],['stay','Accommodation covered'],
@@ -36,7 +38,7 @@ function Member(){
    if(live){P(data.profile);S(data.saved);
     const picks=new Map<string,{note:string;at:number}>();
     for(const pick of data.picks??[])if(!picks.has(pick.url))picks.set(pick.url,{note:pick.note,at:pick.at});
-    C(data.catalog.map(feedToCfp).map((c:Cfp)=>({...c,pick:picks.get(c.cfpUrl)})).filter((c:Cfp)=>!c.cfpClose||c.cfpClose>=new Date().toISOString().slice(0,10)));R(true)}
+    C(data.catalog.map(feedToCfp).map((c:Cfp)=>({...c,pick:picks.get(c.cfpUrl)})).filter((c:Cfp)=>!c.cfpClose||c.cfpClose>=today()));R(true)}
   }).catch(error=>{if(live)M(error.message)});
   return ()=>{live=false};
  },[]);
@@ -74,6 +76,7 @@ function Member(){
    <aside className="rail"><small>YOUR WORKSPACE</small><nav aria-label="Workspace">{tabs.map((x,i)=><button key={x} aria-current={tab===x?'page':undefined} onClick={()=>{T(x);M('')}}><i aria-hidden="true">{['✦','▦','▤','◇'][i]}</i>{x}{x==='My CFPs'&&<span>{saved.length}</span>}</button>)}<a className="desk-link" href="/member?view=desk">Speaker desk ↗</a></nav></aside>
    <section className="studio-panel" key={tab}>
     <header className="view-head"><div><small>SPEAKER WORKSPACE</small><h1>{tab}</h1><p>{descriptions[tab]}</p></div><i aria-hidden="true" className="head-print"/></header>
+    {tab==='For you'&&<DeadlinePlanner saved={saved}/>}
     {tab==='Open CFPs'&&<section aria-label="CFP filters" className="cfp-filters">
       <AskBar query={filters.query} onQuery={query=>setFilters(f=>({...f,query}))} count={hits.length} total={catalog.length}/>
       <label>Category<select value={filters.category} onChange={e=>setFilters({...filters,category:e.target.value as Filters['category']})}>
@@ -82,6 +85,6 @@ function Member(){
       <div className="filter-options">{supportFilters.map(([key,label])=><button key={key} aria-pressed={filters[key]} onClick={()=>setFilters(f=>({...f,[key]:!f[key]}))}>{label}</button>)}</div>
       <footer><span role="status">{hits.length} of {catalog.length} open CFPs</span>{(filters.query||filters.category!=='all'||supportFilters.some(([key])=>filters[key]))&&<button onClick={()=>setFilters(NO_FILTERS)}>Clear all filters</button>}</footer>
     </section>}
-    {tab==='Premium'?<div className="cards">{['Fit scores','Talk drafting help','Deadline reminders'].map(x=><article key={x}><small>PREMIUM · LOCKED</small><h3>{x}</h3></article>)}</div>:tab==='My CFPs'?<><form className="add" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),url=new URL(String(f.get('url')));if(!['https:','http:'].includes(url.protocol))return M('Enter a web link.');void save({url:url.href,title:String(f.get('title')||url.hostname),status:'Interested',deadline:null,notes:''})}}><input name="title" placeholder="Event name (optional)" aria-label="Event name"/><input required type="url" name="url" placeholder="https://conference.com/cfp" aria-label="CFP link"/><button className="primary">Add CFP</button></form>{!saved.length&&<p>Your saved calls will appear here.</p>}{saved.map(s=><form className="record" key={s.url} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void save({...s,status:String(f.get('status')),deadline:String(f.get('deadline'))||null,notes:String(f.get('notes'))},true)}}><h3><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a></h3><label>Status<select name="status" defaultValue={s.status}>{statuses.map(x=><option key={x}>{x}</option>)}</select></label><label>Deadline<input name="deadline" type="date" defaultValue={s.deadline??''}/></label><label>Notes<textarea name="notes" defaultValue={s.notes}/></label><button className="outline">Save changes</button></form>)}</>:<ExploreList cfps={tab==='For you'?rank(catalog,profile,12).map(x=>x.cfp):hits} have={have} onAdd={add} addLabel="Save CFP"/>}
+    {tab==='Premium'?<div className="cards">{['Fit scores','Talk drafting help','Deadline reminders'].map(x=><article key={x}><small>PREMIUM · LOCKED</small><h3>{x}</h3></article>)}</div>:tab==='My CFPs'?<><form className="add" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),url=new URL(String(f.get('url')));if(!['https:','http:'].includes(url.protocol))return M('Enter a web link.');void save({url:url.href,title:String(f.get('title')||url.hostname),status:'Interested',deadline:null,notes:''})}}><input name="title" placeholder="Event name (optional)" aria-label="Event name"/><input required type="url" name="url" placeholder="https://conference.com/cfp" aria-label="CFP link"/><button className="primary">Add CFP</button></form>{!saved.length&&<p>Your saved calls will appear here.</p>}{saved.map(s=><form className="record" key={s.url} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void save({...s,status:String(f.get('status')),deadline:String(f.get('deadline'))||null,notes:String(f.get('notes'))},true)}}><h3><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a></h3><label>Status<select name="status" defaultValue={s.status}>{statuses.map(x=><option key={x}>{x}</option>)}</select></label><label>Deadline<input name="deadline" type="date" defaultValue={s.deadline??''}/></label><label>Notes<textarea name="notes" defaultValue={s.notes}/></label><div className="record-actions"><button className="outline">Save changes</button><a href={proposalLink(s)}>Open proposal ↗</a></div></form>)}</>:<ExploreList cfps={tab==='For you'?rank(catalog,profile,12).map(x=>x.cfp):hits} have={have} onAdd={add} addLabel="Save CFP"/>}
    </section></div>}</main></div>
 }
