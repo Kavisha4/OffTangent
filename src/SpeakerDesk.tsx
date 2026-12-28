@@ -2,6 +2,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import App from './App';
 import {fresh,type AppState} from './lib/store';
 import {feedToCfp} from './data/feed';
+import {cfpKey} from './data/agent';
 import {defaultTasks} from './data/sample';
 import type {MemberProfile,Cfp,Stage} from './types';
 import type {Saved} from './lib/planner';
@@ -20,9 +21,10 @@ export default function SpeakerDesk({profile,saved,catalog}:{profile:MemberProfi
    if(!active)return;
    const state:AppState=data.state??fresh();
    const target=new URLSearchParams(location.hash.slice(1)).get('proposal');
-   const eligible=data.state?saved.filter(row=>row.url===target):saved;
+   const eligible=saved;
    if(!data.state)state.community.profile=profile;
    for(const row of eligible){
+    if(state.desk.dismissed?.includes(cfpKey(row.url)))continue;
     let c=state.desk.cfps.find(c=>c.cfpUrl===row.url);
     if(!c){
      const source=catalog.find(c=>c.cfpUrl===row.url)??feedToCfp({page_id:null,event:row.title,cfp_url:row.url});

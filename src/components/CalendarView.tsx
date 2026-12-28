@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { addDays, daysUntil, fromYmd, isBetween, monthLabel, short, toYmd, today } from "../lib/dates";
 import type { Cfp } from "../types";
+import { calendarFile } from "../lib/planner";
 import { Btn, CoverPill, cx } from "./ui";
 
 type Mark = { cfp: Cfp; kind: "cfp" | "event" };
@@ -33,6 +34,15 @@ export function CalendarView({ cfps, onOpen }: { cfps: Cfp[]; onOpen: (id: strin
 
   const t = today();
   const move = (n: number) => setCursor(({ y, m }) => { const d = new Date(y, m + n, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+  const exportCalendar = () => {
+    const rows = cfps.map((c) => ({ url: c.cfpUrl, title: c.name, deadline: c.cfpClose || null, status: c.stage, notes: "" }));
+    const url = URL.createObjectURL(new Blob([calendarFile(rows)], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "off-tangent-deadlines.ics";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const agenda = live
     .flatMap((c) => [
@@ -53,6 +63,7 @@ export function CalendarView({ cfps, onOpen }: { cfps: Cfp[]; onOpen: (id: strin
             <Btn size="sm" onClick={() => setCursor({ y: now.getFullYear(), m: now.getMonth() })}>Today</Btn>
             <Btn size="sm" onClick={() => move(1)} aria-label="Next month">→</Btn>
           </div>
+          <Btn size="sm" onClick={exportCalendar}>Export calendar</Btn>
           <div className="ml-auto flex items-center gap-3 text-[12px]">
             <Layer on={layers.cfp} onClick={() => setLayers((l) => ({ ...l, cfp: !l.cfp }))} color="bg-ver">CFP closes</Layer>
             <Layer on={layers.event} onClick={() => setLayers((l) => ({ ...l, event: !l.event }))} color="bg-navy">Event days</Layer>
