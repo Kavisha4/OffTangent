@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useDialog } from "../lib/useDialog";
+import { webLink } from "../lib/url";
 import { categorize, regionOf } from "../data/agent";
 import { uid } from "../data/sample";
 import type { Category, Cfp, Format, Stay, Travel, Workspace } from "../types";
@@ -6,18 +8,14 @@ import { CATEGORIES, EMPTY_NOTES, STAY, TRAVEL } from "../types";
 import { Btn } from "./ui";
 
 function Modal({ title, onClose, children, footer }: { title: string; onClose: () => void; children: React.ReactNode; footer: React.ReactNode }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
-  }, [onClose]);
+  const box = useDialog<HTMLDivElement>(onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-navy/25 p-4 pt-[8vh]" role="dialog" aria-modal="true" aria-label={title}>
-      <button className="fixed inset-0 cursor-default" onClick={onClose} aria-label="Close" />
-      <div className="relative w-full max-w-[560px] rounded-sm border border-line bg-white shadow-[0_24px_48px_-24px_rgba(14,27,45,0.35)]">
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
+      <div ref={box} tabIndex={-1} className="outline-none relative w-full max-w-[560px] rounded-sm border border-line bg-white shadow-[0_24px_48px_-24px_rgba(14,27,45,0.35)]">
         <header className="flex items-center border-b border-line px-5 py-3">
           <h2 className="text-[15px] font-semibold">{title}</h2>
-          <Btn tone="ghost" size="sm" className="ml-auto" onClick={onClose}>Esc ✕</Btn>
+          <Btn tone="ghost" size="sm" className="ml-auto" onClick={onClose} aria-label="Close">Esc ✕</Btn>
         </header>
         <div className="px-5 py-4">{children}</div>
         <footer className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</footer>
@@ -42,12 +40,19 @@ export function AddCfpDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (
     name: "", cfpUrl: "", cfpClose: "", eventStart: "", eventEnd: "", city: "", country: "",
     format: "In person" as Format, category: "" as Category | "", travel: "TBD" as Travel, stay: "TBD" as Stay, theme: "",
   });
+  const [badLink, setBadLink] = useState(false);
   const set = (p: Partial<typeof f>) => setF((x) => ({ ...x, ...p }));
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!f.name.trim()) return;
+    const cfpUrl = webLink(f.cfpUrl);
+    if (f.cfpUrl.trim() && !cfpUrl) {
+      setBadLink(true);
+      document.getElementById("cfp-url")?.focus();
+      return;
+    }
     onAdd({
-      id: uid("cfp"), name: f.name.trim(), cfpUrl: f.cfpUrl.trim(), source: "Added by hand",
+      id: uid("cfp"), name: f.name.trim(), cfpUrl, source: "Added by hand",
       cfpClose: f.cfpClose, eventStart: f.eventStart, eventEnd: f.eventEnd || f.eventStart,
       city: f.format === "Online" ? "Online" : f.city.trim(), country: f.country.trim(), format: f.format,
       region: regionOf(f.country, f.format), category: f.category || categorize(`${f.name} ${f.theme}`),
@@ -63,7 +68,8 @@ export function AddCfpDialog({ onClose, onAdd }: { onClose: () => void; onAdd: (
     >
       <form id="add-cfp" onSubmit={submit} className="grid grid-cols-2 gap-3">
         <L label="Event name" wide><input id="cfp-name" autoFocus className={input} value={f.name} onChange={(e) => set({ name: e.target.value })} /></L>
-        <L label="CFP link" wide><input id="cfp-url" className={input} value={f.cfpUrl} onChange={(e) => set({ cfpUrl: e.target.value })} placeholder="https://sessionize.com/…" /></L>
+        <L label="CFP link" wide><input id="cfp-url" className={input} value={f.cfpUrl} onChange={(e) => { set({ cfpUrl: e.target.value }); setBadLink(false); }} aria-invalid={badLink} aria-describedby={badLink ? "cfp-url-error" : undefined} inputMode="url" placeholder="https://sessionize.com/…" />
+          {badLink && <span id="cfp-url-error" role="alert" className="mt-1 block text-[12px] text-ver-ink">That doesn't look like a web link. Paste the full address, or leave it empty.</span>}</L>
         <L label="CFP closes"><input id="cfp-close" type="date" className={input} value={f.cfpClose} onChange={(e) => set({ cfpClose: e.target.value })} /></L>
         <L label="Category">
           <select id="cfp-cat" className={input} value={f.category} onChange={(e) => set({ category: e.target.value as Category })}>
@@ -122,6 +128,7 @@ export function BackupDialog({ data, onClose, onRestore }: { data: Workspace; on
       </div>
       <textarea
         id="restore-text"
+        aria-label="Backup to restore"
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={7}

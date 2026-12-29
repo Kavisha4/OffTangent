@@ -67,7 +67,7 @@ export function Sidebar({ mode, onMode, items, view, onView, category, onCategor
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="pt-4">
-      <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] opacity-60">{label}</p>
+      <p className="px-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] opacity-85">{label}</p>
       <ul>{children}</ul>
     </div>
   );

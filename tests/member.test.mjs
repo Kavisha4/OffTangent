@@ -25,7 +25,7 @@ function fixture(){
  return (path,user,body,source=origin)=>worker.fetch(new Request(origin+path,{
   method:body?'POST':'GET',headers:{Origin:source,Cookie:'__Host-ot-session='+user,'Content-Type':'application/json'},
   body:body&&JSON.stringify(body)
- }),{DB:{prepare:prepared}});
+ }),{DB:{prepare:prepared,batch:list=>list.map(s=>s.run())}});
 }
 test('saved records, profile and logout are scoped to the member',async()=>{
  const call=fixture(),row={url:'https://example.org/cfp',title:'Conference',status:'Drafting',deadline:null,notes:'private'};
@@ -64,4 +64,30 @@ test('talks are private, versioned and removable only by their owner',async()=>{
  assert.equal((await(await call('/member/talks','first')).json())[0].title,'Revised');
  assert.equal((await call('/member/talks/remove','first',{...row,revision:2})).status,204);
  assert.deepEqual(await(await call('/member/talks','first')).json(),[]);
+});
+test('a removed call can be saved again, and only by its owner',async()=>{
+ const call=fixture(),row={url:'https://example.org/again',title:'Conference',status:'Interested',deadline:null,notes:''};
+ assert.equal((await call('/member/save','first',row)).status,204);
+ assert.equal((await call('/member/unsave','second',{url:row.url})).status,204);
+ assert.equal((await(await call('/member/api','first')).json()).saved.length,1);
+ assert.equal((await call('/member/unsave','first',{url:row.url})).status,204);
+ assert.equal((await call('/member/save','first',row)).status,204);
+});
+test('members can export and delete their own data without touching others',async()=>{
+ const call=fixture(),row={url:'https://example.org/cfp',title:'Conference',status:'Interested',deadline:null,notes:'mine'};
+ const state={desk:{cfps:[],feed:[]},community:{cfps:[],feed:[]}};
+ for(const user of ['first','second']){
+  await call('/member/save',user,row);
+  await call('/member/desk-state',user,{revision:0,state});
+  await call('/member/talks',user,{id:crypto.randomUUID(),revision:0,title:'Talk',abstract:''});
+ }
+ const copy=await(await call('/member/export','first')).json();
+ assert.equal(copy.saved.length,1);assert.equal(copy.talks.length,1);assert.deepEqual(copy.desk,state);
+ assert.equal((await call('/member/delete-account','first',{})).status,400);
+ assert.equal((await call('/member/delete-account','first',{confirm:'DELETE'},'https://other.test')).status,403);
+ const gone=await call('/member/delete-account','first',{confirm:'DELETE'});
+ assert.equal(gone.status,204);assert.match(gone.headers.get('Set-Cookie'),/Max-Age=0/);
+ assert.equal((await call('/member/api','first')).status,401);
+ const other=await(await call('/member/export','second')).json();
+ assert.equal(other.saved.length,1);assert.equal(other.talks.length,1);
 });

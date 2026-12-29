@@ -60,6 +60,7 @@ function Member(){
  const [filters,setFilters]=useState(NO_FILTERS);
  const [editing,setEditing]=useState(false);
  const hits=catalog.filter(c=>matches(c,filters));
+ useEffect(()=>{document.title=(!ready?'Workspace':!profile||editing?'Your speaker profile':tab)+' · Off Tangent'},[ready,profile,editing,tab]);
  const signOut=async()=>{
   try{const r=await fetch('/auth/logout',{method:'POST'});if(!r.ok)throw Error();location.replace('/')}
   catch{M('Could not log out. Try again.')}
@@ -67,11 +68,15 @@ function Member(){
  if(ready && profile && new URLSearchParams(location.search).get('view')==='desk'){
   return <Suspense fallback={<p role="status">Loading speaker desk…</p>}><SpeakerDesk profile={profile} saved={saved} catalog={catalog}/></Suspense>;
  }
- return <div className="studio">
+ async function deleteAccount(){
+  if(prompt('This permanently deletes your profile, saved CFPs, talks, proposals and shared picks. It cannot be undone. Type DELETE to continue.')!=='DELETE')return;
+  if(await write('delete-account',{confirm:'DELETE'}))location.replace('/');
+ }
+ return <div className="studio"><a className="skip-link" href="#main">Skip to content</a>
   <header className="studio-bar"><Brand onHome={()=>{T('For you');setEditing(false);M('');window.scrollTo(0,0)}}/><div>{profile&&<button className="account" onClick={()=>{D(profile);setEditing(true);M('')}}><b>{profile.name.trim().slice(0,1)}</b>{profile.name}</button>}<button onClick={signOut}>Log out</button></div></header>
-  <main className="studio-body">
+  <main id="main" className="studio-body">
   {msg&&<p role="status" className="notice">{msg}</p>}
-  {!ready?<p role="status">{msg?'':'Loading workspace…'}</p>:!profile||editing?<div className="profile-layout"><aside className="stage-art"><em>Speaker<br/>profile.</em></aside><form className="sheet" onSubmit={async e=>{e.preventDefault();if(await write('profile',draft)){P(draft);setEditing(false)}}}><small>SPEAKER PROFILE</small><h2>Your speaker profile</h2>{(['name','headline'] as const).map(k=><label key={k}>{k==='name'?'Your name':'LinkedIn headline'}<input required value={draft[k]} onChange={e=>D({...draft,[k]:e.target.value})}/></label>)}<label>Speaking experience<select value={draft.level} onChange={e=>D({...draft,level:e.target.value as MemberProfile['level']})}><option value="first">First talk</option><option value="some">A few talks</option><option value="experienced">Experienced speaker</option></select></label><label>Where can you speak?<select value={draft.where} onChange={e=>D({...draft,where:e.target.value as MemberProfile['where']})}><option value="anywhere">Anywhere</option><option value="india">India</option><option value="apac">Asia Pacific</option><option value="online">Online</option></select></label><fieldset><legend>Topics you’re interested in</legend>{INTERESTS.map(t=><label key={t.id}><input type="checkbox" checked={draft.interests.includes(t.id)} onChange={e=>D({...draft,interests:e.target.checked?[...draft.interests,t.id]:draft.interests.filter(x=>x!==t.id)})}/> {t.label}</label>)}</fieldset><button className="primary">Save speaker profile ↗</button>{editing&&<button type="button" className="outline" onClick={()=>setEditing(false)}>Cancel</button>}</form></div>:<div className="studio-layout">
+  {!ready?<p role="status">{msg?'':'Loading workspace…'}</p>:!profile||editing?<div className="profile-layout"><aside className="stage-art"><em>Speaker<br/>profile.</em></aside><form className="sheet" onSubmit={async e=>{e.preventDefault();if(await write('profile',draft)){P(draft);setEditing(false)}}}><small>SPEAKER PROFILE</small><h2>Your speaker profile</h2>{(['name','headline'] as const).map(k=><label key={k}>{k==='name'?'Your name':'LinkedIn headline'}<input required value={draft[k]} onChange={e=>D({...draft,[k]:e.target.value})}/></label>)}<label>Speaking experience<select value={draft.level} onChange={e=>D({...draft,level:e.target.value as MemberProfile['level']})}><option value="first">First talk</option><option value="some">A few talks</option><option value="experienced">Experienced speaker</option></select></label><label>Where can you speak?<select value={draft.where} onChange={e=>D({...draft,where:e.target.value as MemberProfile['where']})}><option value="anywhere">Anywhere</option><option value="india">India</option><option value="apac">Asia Pacific</option><option value="online">Online</option></select></label><fieldset><legend>Topics you’re interested in</legend>{INTERESTS.map(t=><label key={t.id}><input type="checkbox" checked={draft.interests.includes(t.id)} onChange={e=>D({...draft,interests:e.target.checked?[...draft.interests,t.id]:draft.interests.filter(x=>x!==t.id)})}/> {t.label}</label>)}</fieldset><button className="primary">Save speaker profile ↗</button>{editing&&<button type="button" className="outline" onClick={()=>setEditing(false)}>Cancel</button>}{editing&&<section className="your-data" aria-label="Your data"><h3>Your data</h3><p>Everything is stored with your Google account, so it follows you to any device you sign in on.</p><a href="/member/export" download>Download my data</a><button type="button" onClick={deleteAccount}>Delete my account</button></section>}</form></div>:<div className="studio-layout">
    <aside className="rail"><small>YOUR WORKSPACE</small><nav aria-label="Workspace">{tabs.map((x,i)=><button key={x} aria-current={tab===x?'page':undefined} onClick={()=>{T(x);M('')}}><i aria-hidden="true">{['✦','▦','▥','◇'][i]}</i>{x}</button>)}<a className="desk-link" href="/member?view=desk">Speaker desk ↗</a></nav></aside>
    <section className="studio-panel" key={tab}>
     <header className="view-head"><div><small>SPEAKER WORKSPACE</small><h1>{tab}</h1><p>{descriptions[tab]}</p></div><i aria-hidden="true" className="head-print"/></header>
@@ -84,5 +89,5 @@ function Member(){
       <footer><span role="status">{hits.length} of {catalog.length} open CFPs</span>{(filters.query||filters.category!=='all'||supportFilters.some(([key])=>filters[key]))&&<button onClick={()=>setFilters(NO_FILTERS)}>Clear all filters</button>}</footer>
     </section>}
     {tab==='My Talks'?<TalkLibrary/>:tab==='Premium'?<div className="cards">{['Fit scores','Talk drafting help','Deadline reminders'].map(x=><article key={x}><small>PREMIUM · LOCKED</small><h3>{x}</h3></article>)}</div>:<ExploreList cfps={tab==='For you'?rank(catalog,profile,12).map(x=>x.cfp):hits} have={have} onAdd={add} addLabel="Save CFP"/>}
-   </section></div>}</main></div>
+   </section></div>}</main><footer className="studio-foot"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></footer></div>
 }

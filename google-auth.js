@@ -5,6 +5,7 @@ const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/ce
 const sessionCookie = '__Host-ot-session';
 const nonceCookie = '__Host-ot-nonce';
 const cookie = (name, value, age) => name + '=' + value + '; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=' + age;
+export const clearSession = cookie(sessionCookie,'',0);
 const token = () => crypto.randomUUID() + crypto.randomUUID();
 const read = (request, name) => (request.headers.get('Cookie') || '').split('; ').find(v => v.startsWith(name + '='))?.slice(name.length+1);
 async function digest(value) {
@@ -23,7 +24,7 @@ export async function authRoute(request, env, path) {
     const configured = /^[\w.-]+\.apps\.googleusercontent\.com$/.test(client);
     const content = configured ? `<div id="google" data-client="${client}" data-nonce="${nonce}"></div><p id="status" role="status"></p>` : '<p>Google sign-in is awaiting activation.</p>';
     const script = configured ? '<script defer src="https://accounts.google.com/gsi/client"></script><script defer src="/google-login.js"></script>' : '';
-    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join Off Tangent</title><link rel="stylesheet" href="/studio-auth.css"><body class="auth-shell"><header><a href="/" class="studio-brand"><i>↗</i> Off Tangent</a></header><main class="auth-card"><aside class="stage-art" aria-hidden="true"><em>Speaker<br/>access.</em></aside><section><small>MEMBER SIGN-IN</small><h1>Welcome to<br/>Off Tangent.</h1><p>Sign in to discover calls, save opportunities, and track your submissions.</p>${content}<a class="back" href="/">← Back to community home</a><p>Shared picks are visible to other members. Keep confidential information out of submissions and notes.</p></section></main></body>${script}</html>`, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Set-Cookie':cookie(nonceCookie,nonce,600)}});
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join Off Tangent</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/studio-auth.css"><body class="auth-shell"><header><a href="/" class="studio-brand"><i>↗</i> Off Tangent</a></header><main class="auth-card"><aside class="stage-art" aria-hidden="true"><em>Speaker<br/>access.</em></aside><section><small>MEMBER SIGN-IN</small><h1>Welcome to<br/>Off Tangent.</h1><p>Sign in to discover calls, save opportunities, and track your submissions.</p>${content}<a class="back" href="/">← Back to community home</a><p>Shared picks are visible to other members. Keep confidential information out of submissions and notes.</p><p>By signing in you agree to the <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p></section></main></body>${script}</html>`, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Set-Cookie':cookie(nonceCookie,nonce,600)}});
   }
   if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin)return new Response('Forbidden',{status:403});
   if(path==='/auth/logout'){

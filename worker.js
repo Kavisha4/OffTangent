@@ -1,6 +1,6 @@
 import feed from './database/feed.json';
 
-import {authRoute, sessionOwner} from './google-auth.js';
+import {authRoute, clearSession, sessionOwner} from './google-auth.js';
 
 import {InputError, readObject, protect, profileInput, validSaved, validWorkspace} from './request-security.js';
 
@@ -54,6 +54,15 @@ async function route(request,env) {
       const {results:picks}=await env.DB.prepare('SELECT url,note,at FROM community_picks ORDER BY at DESC LIMIT 250').all();
       return Response.json({picks,profile: profile ? JSON.parse(profile.data) : null, saved: saved.results, catalog: feed.opportunities}, {headers:{'Cache-Control':'private, no-store'}});
     }
+    if (url.pathname === '/member/export' && request.method === 'GET') {
+      const rows=async(sql)=>(await env.DB.prepare(sql).bind(owner).all()).results;
+      const [profile]=await rows('SELECT data FROM profiles WHERE owner=?');
+      const [desk]=await rows('SELECT data FROM speaker_desks WHERE owner=?');
+      return Response.json({exported:new Date().toISOString(),profile:profile?JSON.parse(profile.data):null,
+        saved:await rows('SELECT url,title,deadline,status,notes FROM saved WHERE owner=?'),
+        talks:await rows('SELECT title,abstract FROM talks WHERE owner=?'),
+        desk:desk?JSON.parse(desk.data):null},{headers:{'Content-Disposition':'attachment; filename="off-tangent-data.json"'}});
+    }
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin) return new Response('Forbidden',{status:403});
     const data = await readObject(request,url.pathname==='/member/desk-state' ? 1800000 : 131072);
     if (url.pathname === '/member/desk-state') {
@@ -89,6 +98,12 @@ async function route(request,env) {
       const statement = url.pathname.endsWith('/edit') ? 'UPDATE saved SET title=?,status=?,deadline=?,notes=? WHERE owner=? AND url=?' : 'INSERT OR IGNORE INTO saved(title,status,deadline,notes,owner,url) VALUES(?,?,?,?,?,?)';
       const result = await env.DB.prepare(statement).bind(data.title,data.status,data.deadline,data.notes,owner,data.url).run();
       if(!result.meta.changes)return new Response('This entry already exists or could not be updated.',{status:409});
+    } else if (url.pathname === '/member/unsave' && typeof data.url === 'string') {
+      await env.DB.prepare('DELETE FROM saved WHERE owner=? AND url=?').bind(owner,data.url).run();
+    } else if (url.pathname === '/member/delete-account' && data.confirm === 'DELETE') {
+      await env.DB.batch(['community_picks','speaker_desks','saved','talks','profiles','sessions']
+        .map(table=>env.DB.prepare('DELETE FROM '+table+' WHERE owner=?').bind(owner)));
+      return new Response(null,{status:204,headers:{'Set-Cookie':clearSession}});
     } else return new Response('Invalid request',{status:400});
     return new Response(null,{status:204});
 }

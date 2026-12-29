@@ -33,3 +33,11 @@
 @keyframes foil-glint{to{transform:translateX(75%)}}
 @keyframes poster-arrive{from{opacity:.25;transform:translateY(20px) rotate(.8deg)}to{opacity:1;transform:none}}
 @keyframes stage-light-in{from{transform:scale(.72);opacity:.2}to{transform:scale(1);opacity:1}}
+
+.ot-grid h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.ot-more{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px;font-size:13px;color:#5f546a}.landing .ot-more .ot-btn{color:#fff}
+.ot-steps{padding-top:0}.ot-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0;counter-reset:step}
+.ot-steps li{counter-increment:step;border-top:2px solid var(--ink);padding-top:16px}.ot-steps li::before{content:counter(step);display:block;font:600 13px/1 'JetBrains Mono',monospace;color:#6d4f8f;margin-bottom:18px}
+.ot-steps b{font-size:21px;letter-spacing:-.04em}.ot-steps li p{font-size:15px;line-height:1.55;color:#5f546a;margin-top:8px;max-width:38ch}
+.ot-footer nav{display:flex;gap:22px}.ot-footer nav a:hover{text-decoration:underline}
+@media(max-width:700px){.ot-steps ol{grid-template-columns:1fr}.ot-steps{padding-top:0}.ot-mark{white-space:nowrap;font-size:21px}.landing .ot-nav .ot-btn{white-space:nowrap;padding:11px 16px;gap:10px}.ot-footer{flex-wrap:wrap}}

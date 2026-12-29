@@ -23,7 +23,7 @@ import { NO_FILTERS } from "./types";
 
 
 
-export default function App({initial,persist,selected}:{selected:string|null;initial:AppState;persist:(state:AppState)=>void}) {
+export default function App({initial,persist,selected,onRemoved}:{onRemoved:(url:string)=>void;selected:string|null;initial:AppState;persist:(state:AppState)=>void}) {
   const { state, setUi, update, undo, canUndo, patchCfp } = useAppState(initial,persist);
   const { mode, view } = state;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -403,7 +403,7 @@ export default function App({initial,persist,selected}:{selected:string|null;ini
           onPatch={(p) => patchCfp(openCfp.id, p)}
           onNotes={(notes) => patchCfp(openCfp.id, { notes }, false)}
           onApply={() => { setApplyId(openCfp.id); setUi({ view: "apply" }); setOpenId(null); }}
-          onDelete={() => { update((w) => ({ ...w, cfps: w.cfps.filter((c) => c.id !== openCfp.id), dismissed: openCfp.key ? [...new Set([...(w.dismissed || []), openCfp.key])] : w.dismissed })); setOpenId(null); }}
+          onDelete={() => { update((w) => ({ ...w, cfps: w.cfps.filter((c) => c.id !== openCfp.id) })); onRemoved(openCfp.cfpUrl); setOpenId(null); }}
         />
       )}
       {openCfp && mode === "community" && (

@@ -99,7 +99,7 @@ function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => v
             <h2 className="text-[20px] font-semibold leading-tight tracking-tight">{cfp.name}</h2>
             <p className="text-[12.5px] text-slate">{[cfp.city, cfp.country].filter(Boolean).join(", ") || cfp.format} · event {range(cfp.eventStart, cfp.eventEnd)}</p>
           </div>
-          {cfp.cfpUrl && <a href={cfp.cfpUrl} target="_blank" rel="noreferrer"><Btn tone="accent">Open CFP page ↗</Btn></a>}
+          {cfp.cfpUrl && <a href={cfp.cfpUrl} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center rounded-sm border border-ver bg-ver px-3 text-[13px] font-medium text-white hover:brightness-95">Open CFP page ↗</a>}
         </div>
         <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[12px]">
           <Fact label="Closes"><span className="num">{short(cfp.cfpClose)}</span> <Countdown date={cfp.cfpClose} compact /></Fact>
@@ -157,6 +157,7 @@ function Workspace({ cfp, onPatch }: { cfp: Cfp; onPatch: (p: Partial<Cfp>) => v
           <input
             value={pickNote}
             onChange={(e) => setPickNote(e.target.value)}
+            aria-label="Why this is a good stage"
             placeholder="e.g. friendly organisers, 20-min slots, online"
             className="h-9 min-w-0 flex-1 rounded-sm border border-line bg-white px-3 text-[13px] outline-none placeholder:text-mute focus:border-ver"
           />
@@ -200,11 +201,12 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function CopyBtn({ text }: { text: string }) {
+export function CopyBtn({ text, label }: { text: string; label?: string }) {
   const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
   return (
     <button
       disabled={!text}
+      aria-label={label && state === "idle" ? `Copy ${label.toLowerCase()}` : undefined}
       onClick={async () => { setState((await copyText(text)) ? "ok" : "fail"); setTimeout(() => setState("idle"), 1400); }}
       className="h-6 rounded-xs border border-line px-2 text-[11.5px] cursor-pointer hover:border-navy disabled:opacity-40 disabled:cursor-default"
     >
@@ -221,9 +223,9 @@ function CopyField({ label, value, onChange, readOnly, rows = 1, unit, right }: 
   return (
     <div>
       <div className="mb-1 flex items-center gap-2">
-        <label className="text-[12px] font-semibold">{label}</label>
+        <span className="text-[12px] font-semibold">{label}</span>
         <span className="num text-[11px] text-mute">{n} {unit}</span>
-        <span className="ml-auto flex items-center gap-2">{right}<CopyBtn text={value} /></span>
+        <span className="ml-auto flex items-center gap-2">{right}<CopyBtn text={value} label={label} /></span>
       </div>
       {rows === 1 ? (
         <input aria-label={label} value={value} readOnly={readOnly} onChange={(e) => onChange?.(e.target.value)} className={cx(cls, "h-9")} />

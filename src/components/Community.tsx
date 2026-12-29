@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useDialog } from "../lib/useDialog";
 import { daysUntil, range, short } from "../lib/dates";
 import { byDeadline, isOpen } from "../lib/filter";
 
@@ -128,19 +129,15 @@ export function Board({ cfps, onMove, onOpen, flashIds }: {
 export function DetailModal({ cfp, onClose, onMove, onAbstract }: {
   cfp: Cfp; onClose: () => void; onMove: (s: Stage) => void; onAbstract: (abstract: string) => void;
 }) {
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
-  }, [onClose]);
+  const box = useDialog<HTMLDivElement>(onClose);
 
   const nextStage: Partial<Record<Stage, Stage>> = { Discovered: "Shortlisted", Shortlisted: "Drafting", Drafting: "Submitted" };
   const next = nextStage[cfp.stage];
 
   return (
     <div className="fixed inset-0 z-40 flex items-start justify-center overflow-auto bg-navy/25 p-4 pt-[8vh]" role="dialog" aria-modal="true" aria-label={cfp.name}>
-      <button className="fixed inset-0 cursor-default" onClick={onClose} aria-label="Close" />
-      <div className="relative w-full max-w-[640px] rounded-sm border border-line bg-white shadow-[0_24px_48px_-24px_rgba(14,27,45,0.35)]">
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
+      <div ref={box} tabIndex={-1} className="outline-none relative w-full max-w-[640px] rounded-sm border border-line bg-white shadow-[0_24px_48px_-24px_rgba(14,27,45,0.35)]">
         <header className="border-b border-line px-5 pt-4 pb-3">
           <div className="flex items-start gap-3">
             <div className="flex-1">

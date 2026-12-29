@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useDialog } from "../lib/useDialog";
 import { range, short } from "../lib/dates";
 import { Markdown } from "../lib/markdown";
 import type { Cfp, Notes } from "../types";
@@ -15,19 +16,15 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
   const [saved, setSaved] = useState<number | null>(null);
   const n = cfp.notes;
 
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
-  }, [onClose]);
+  const box = useDialog<HTMLElement>(onClose);
 
   const set = (patch: Partial<Notes>) => { onNotes({ ...n, ...patch }); setSaved(Date.now()); };
   const words = n.abstract.trim() ? n.abstract.trim().split(/\s+/).length : 0;
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end" role="dialog" aria-modal="true" aria-label={`Notes for ${cfp.name}`}>
-      <button className="absolute inset-0 bg-navy/20 cursor-default" onClick={onClose} aria-label="Close notes" />
-      <aside className="relative flex h-full w-full max-w-[620px] flex-col border-l border-line bg-white shadow-[-12px_0_32px_-16px_rgba(14,27,45,0.25)]">
+      <div className="absolute inset-0 bg-navy/20" onClick={onClose} aria-hidden="true" />
+      <aside ref={box} tabIndex={-1} className="outline-none relative flex h-full w-full max-w-[620px] flex-col border-l border-line bg-white shadow-[-12px_0_32px_-16px_rgba(14,27,45,0.25)]">
         <header className="border-b border-line px-5 pt-4 pb-3">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
@@ -63,11 +60,11 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
             </div>
           )}
           <Field label="Working title">
-            <input value={n.title} onChange={(e) => set({ title: e.target.value })} placeholder="A title that promises one clear thing"
+            <input aria-label="Working title" value={n.title} onChange={(e) => set({ title: e.target.value })} placeholder="A title that promises one clear thing"
               className="w-full border-0 border-b border-line bg-transparent py-1.5 text-[16px] font-medium outline-none placeholder:text-mute focus:border-navy" />
           </Field>
           <Field label="Target audience">
-            <input value={n.audience} onChange={(e) => set({ audience: e.target.value })} placeholder="Who is in the room, and what do they already know?"
+            <input aria-label="Target audience" value={n.audience} onChange={(e) => set({ audience: e.target.value })} placeholder="Who is in the room, and what do they already know?"
               className="w-full border-0 border-b border-line bg-transparent py-1.5 text-[13.5px] outline-none placeholder:text-mute focus:border-navy" />
           </Field>
           <Field
@@ -77,7 +74,7 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
                 <span className="num text-[11px] text-mute">{words} words</span>
                 <div className="flex rounded-xs border border-line p-px text-[11.5px]">
                   {(["write", "preview"] as const).map((t) => (
-                    <button key={t} onClick={() => setTab(t)} className={cx("rounded-[1px] px-2 capitalize cursor-pointer", tab === t ? "bg-navy text-white" : "text-slate")}>{t}</button>
+                    <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)} className={cx("rounded-[1px] px-2 capitalize cursor-pointer", tab === t ? "bg-navy text-white" : "text-slate")}>{t}</button>
                   ))}
                 </div>
 
@@ -86,6 +83,7 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
           >
             {tab === "write" ? (
               <textarea
+                aria-label="Abstract draft"
                 value={n.abstract}
                 onChange={(e) => set({ abstract: e.target.value })}
                 placeholder={"Markdown works: # heading, - list, **bold**"}
@@ -98,6 +96,7 @@ export function Drawer({ cfp, onClose, onPatch, onNotes, onDelete, onApply }: {
           </Field>
           <Field label="Freeform notes">
             <textarea
+              aria-label="Freeform notes"
               value={n.freeform}
               onChange={(e) => set({ freeform: e.target.value })}
               placeholder="Organiser contacts, reviewer feedback, travel thoughts…"
@@ -146,7 +145,7 @@ function Field({ label, right, children }: { label: string; right?: React.ReactN
   return (
     <div className="mb-5">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <label className="text-[12px] font-semibold text-navy">{label}</label>
+        <span className="text-[12px] font-semibold text-navy">{label}</span>
         {right}
       </div>
       {children}

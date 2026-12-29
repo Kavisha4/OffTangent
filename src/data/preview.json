@@ -1,17 +1,56 @@
 [
-  {
-    "event": "AI Coding Summit Asia",
-    "location": "Singapore, Singapore",
-    "deadline": "2027-01-12"
-  },
-  {
-    "event": "AI Coding Summit 2027",
-    "location": "Amsterdam, Netherlands",
-    "deadline": "2027-03-01"
-  },
-  {
-    "event": "Women in Data Science Puget Sound 2027 Conference",
-    "location": "Washington, DC, USA",
-    "deadline": "2027-01-18"
-  }
+ {
+  "event": "Global Power Platform Bootcamp 2027",
+  "location": "Pune, India",
+  "deadline": "2027-01-31",
+  "url": "https://sessionize.com/gppb-pune-2027/"
+ },
+ {
+  "event": "Tenerife Winter Sessions 2027",
+  "location": "Online",
+  "deadline": "2027-01-19",
+  "url": "https://sessionize.com/tenerife-winter-sessions-2027/"
+ },
+ {
+  "event": "AI Coding Summit Asia",
+  "location": "Singapore, Singapore",
+  "deadline": "2027-01-12",
+  "url": "https://gitnation.com/events/ai-coding-summit-singapore-2027/cfp"
+ },
+ {
+  "event": "PGConf.dev 2027",
+  "location": "Montreal, Canada",
+  "deadline": "2027-01-12",
+  "url": "https://www.pgevents.ca/events/pgconfdev2027/callforpapers/new/"
+ },
+ {
+  "event": "PyCon Lithuania 2027",
+  "location": "Vilnius, Lithuania",
+  "deadline": "2027-01-13",
+  "url": "https://pycon.lt/2027/cfp"
+ },
+ {
+  "event": "East of England Summit 2027",
+  "location": "Norwich, UK",
+  "deadline": "2027-01-14",
+  "url": "https://sessionize.com/east-of-england-summit-2027/"
+ },
+ {
+  "event": "AWS Women's Community Summit",
+  "location": "San Francisco, CA, USA",
+  "deadline": "2027-01-15",
+  "url": "https://sessionize.com/aws-san-francisco-womens-summit"
+ },
+ {
+  "event": "JuliaCon 2027",
+  "location": "Tallinn, Estonia",
+  "deadline": "2027-01-15",
+  "url": "https://pretalx.com/juliacon-2027/cfp"
+ },
+ {
+  "event": "QA&TEST Safety & Cybersecurity 2027",
+  "location": "Madrid, Spain",
+  "deadline": "2027-01-15",
+  "url": "https://safety.qatest.org/call-for-papers-2027/?lang=en"
+ }
 ]

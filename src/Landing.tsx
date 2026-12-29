@@ -43,8 +43,9 @@ export default function Landing() {
     return ()=>observer.disconnect();
   },[]);
   return <div className="landing">
+    <a className="skip-link" href="#main">Skip to content</a>
     <header className="ot-nav"><Wordmark/><nav aria-label="Main navigation"><a href="#calls">Featured CFPs</a><a className="ot-btn" href="/member">Join or sign in <span>↗</span></a></nav></header>
-    <main>
+    <main id="main">
       <section className="ot-hero">
         <div className="ot-story"><p className="kicker"><i/> THE SPEAKER COMMUNITY</p>
           <h1>Your voice.<br/><em>Next stage.</em></h1>
@@ -54,14 +55,22 @@ export default function Landing() {
       </section>
       <section id="calls" className="ot-calls">
         <p className="kicker"><i/> THE CFP BOARD</p><h2>Featured calls<span>.</span></h2>
-        <div className="ot-grid" ref={board}>{preview.filter(call=>call.deadline>=new Date().toISOString().slice(0,10)).slice(0,3).map((call,index)=><article key={call.event}>
-          <div className={'print print-'+index} aria-hidden="true"><div/><i/></div>
+        <div className="ot-grid" ref={board}>{preview.filter(call=>call.deadline>=new Date().toISOString().slice(0,10)).slice(0,6).map((call,index)=><article key={call.event}>
+          <div className={'print print-'+index%3} aria-hidden="true"><div/><i/></div>
           <div className="ot-details"><p>{call.location.replace('Singapore, Singapore','Singapore')}</p>
-          <h3>{call.event}</h3>
+          <h3><a href={call.url} target="_blank" rel="noreferrer">{call.event}<span className="sr-only"> (opens the CFP page in a new tab)</span></a></h3>
           <footer>Closes <time dateTime={call.deadline}>{new Date(call.deadline+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</time></footer></div>
         </article>)}</div>
+        <p className="ot-more"><a className="ot-btn" href="/member">See all open calls <span aria-hidden="true">↗</span></a> Real calls from public lists. Always check the organiser’s page before you submit.</p>
       </section>
-
-    </main><footer className="ot-footer"><Wordmark/><a href="#calls">Browse featured calls ↑</a></footer>
+      <section className="ot-calls ot-steps" aria-labelledby="how">
+        <p className="kicker"><i/> HOW IT WORKS</p><h2 id="how">From idea to stage<span>.</span></h2>
+        <ol>
+          <li><b>Find a call</b><p>Search open CFPs by topic, place, funding or deadline, and get suggestions that fit your profile.</p></li>
+          <li><b>Write once, reuse</b><p>Keep your talks in a library, copy one into a proposal and tailor it for the event.</p></li>
+          <li><b>Track every submission</b><p>See deadlines, status and follow-ups in your Speaker Desk. You submit on the organiser’s site yourself.</p></li>
+        </ol>
+      </section>
+    </main><footer className="ot-footer"><Wordmark/><nav aria-label="Footer"><a href="#calls">Featured calls</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav></footer>
   </div>;
 }
